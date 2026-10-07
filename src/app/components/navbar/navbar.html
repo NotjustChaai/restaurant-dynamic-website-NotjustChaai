@@ -1,0 +1,157 @@
+<nav
+  class="navbar navbar-expand-lg premium-navbar"
+  [class.scrolled]="isScrolled"
+>
+  <div class="container-fluid nav-inner">
+    <!-- LOGO -->
+    <a routerLink="/" class="navbar-brand" (click)="closeMobileMenu()">
+      <img [src]="logoUrl" class="nav-logo" />
+    </a>
+
+    <!-- CENTER ICON BOX -->
+    <!-- <div class="center-box d-none d-lg-flex">
+
+     
+      <a class="center-icon">
+        <i class="bi bi-cart3"></i>
+      </a>
+
+
+      <a class="center-icon">
+        <i class="bi bi-list"></i>
+      </a>
+
+    </div> -->
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side d-none d-lg-flex">
+      <!-- NAV LINKS -->
+      <ul class="navbar-nav nav-links">
+        <li class="nav-item">
+          <a
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            class="nav-link"
+          >
+            HOME
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/about" routerLinkActive="active" class="nav-link">
+            ABOUT
+          </a>
+        </li>
+        <li class="nav-item">
+  <a
+    routerLink="/our-contribution"
+    routerLinkActive="active"
+    class="nav-link"
+  >
+    OUR CONTRIBUTION
+  </a>
+</li>
+
+        <li class="nav-item">
+          <a routerLink="/menu" routerLinkActive="active" class="nav-link">
+            MENU
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/gallery" routerLinkActive="active" class="nav-link">
+            GALLERY
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a routerLink="/contact" routerLinkActive="active" class="nav-link">
+            CONTACT
+          </a>
+        </li>
+      </ul>
+
+      <!-- BUTTON -->
+      <a [href]="appUrl" target="_blank" class="book-btn"> ORDER NOW  </a>
+    </div>
+
+    <!-- MOBILE TOGGLE -->
+    <button
+      class="navbar-toggler custom-toggler d-lg-none"
+      type="button"
+      (click)="toggleMobileMenu()"
+      [class.open]="isMobileMenuOpen"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu d-lg-none" [class.show]="isMobileMenuOpen">
+    <ul class="mobile-links">
+      <li>
+        <a
+          routerLink="/"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="closeMobileMenu()"
+        >
+          HOME
+        </a>
+      </li>
+
+      <li>
+        <a
+          routerLink="/about"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()"
+        >
+          ABOUT
+        </a>
+      </li>
+
+<li>
+  <a
+    routerLink="/our-contribution"
+    routerLinkActive="active"
+    (click)="closeMobileMenu()"
+  >
+    OUR CONTRIBUTION
+  </a>
+</li>
+
+      <li>
+        <a
+          routerLink="/menu"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()"
+        >
+          MENU
+        </a>
+      </li>
+
+      <li>
+        <a
+          routerLink="/gallery"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()"
+        >
+          GALLERY
+        </a>
+      </li>
+
+      <li>
+        <a
+          routerLink="/contact"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()"
+        >
+          CONTACT
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>

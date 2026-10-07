@@ -1,0 +1,560 @@
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+  width: 100%;
+  background: #1c1a18;
+  color: #ffffff;
+
+  padding: 58px 0 24px;
+
+  margin: 0;
+}
+
+
+/* =========================================
+   MAIN FOOTER
+========================================= */
+
+.footer-main {
+  display: grid;
+
+  /*
+    Left  = Brand
+    Center = Visit
+    Right = Follow
+  */
+  grid-template-columns: 1.45fr 1fr 1fr;
+
+  column-gap: 90px;
+
+  align-items: start;
+
+  padding: 0 45px 42px;
+}
+
+
+/* =========================================
+   BRAND SECTION
+========================================= */
+
+.footer-brand {
+  max-width: 330px;
+}
+
+
+.brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 30px;
+  font-weight: 500;
+
+  line-height: 1.2;
+
+  margin: 0 0 20px;
+}
+
+
+.brand-highlight {
+  color: #e17943;
+}
+
+
+.brand-description {
+  max-width: 290px;
+
+  margin: 0;
+
+  color: #a8a8a8;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.7;
+
+  letter-spacing: 0.1px;
+}
+
+
+/* =========================================
+   COMMON COLUMN
+========================================= */
+
+.footer-column {
+  padding-top: 3px;
+}
+
+
+/* =========================================
+   FOOTER HEADING
+========================================= */
+
+.footer-heading {
+  margin: 0 0 20px;
+
+  color: #f3d600;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 2.5px;
+
+  line-height: 1;
+}
+
+
+/* =========================================
+   VISIT SECTION
+========================================= */
+
+.visit-column {
+  min-width: 290px;
+}
+
+
+.visit-item {
+  margin-bottom: 11px;
+}
+
+
+.visit-text {
+  display: block;
+
+  color: #d0d0d0;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   FOOTER LINKS
+========================================= */
+
+.footer-link {
+  color: #d0d0d0;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.6;
+
+  transition: color 0.2s ease;
+}
+
+
+.footer-link:hover {
+  color: #f3d600;
+}
+
+
+/* =========================================
+   DIRECTIONS
+========================================= */
+
+.directions-wrapper {
+  margin-top: 17px;
+}
+
+
+.directions-link {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  color: #f3d600;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1.5;
+
+  transition: color 0.2s ease;
+}
+
+
+.directions-link i {
+  font-size: 12px;
+}
+
+
+.directions-link:hover {
+  color: #ffffff;
+}
+
+
+/* =========================================
+   FOLLOW SECTION
+========================================= */
+
+.follow-column {
+  min-width: 180px;
+}
+
+
+.social-link {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 14px;
+
+  color: #d0d0d0;
+
+  text-decoration: none;
+
+  font-size: 13px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  transition: color 0.2s ease;
+}
+
+
+.social-link img {
+  width: 17px;
+  height: 17px;
+
+  object-fit: contain;
+}
+
+
+.social-link:hover {
+  color: #f3d600;
+}
+
+
+/* =========================================
+   STAFF LOGIN
+========================================= */
+
+.staff-login {
+  display: inline-block;
+
+  margin-top: 18px;
+
+  color: #707070;
+
+  text-decoration: none;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  line-height: 1.5;
+
+  transition: color 0.2s ease;
+}
+
+
+.staff-login:hover {
+  color: #f3d600;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.footer-divider {
+  height: 1px;
+
+  margin: 0 45px 22px;
+
+  background: rgba(255, 255, 255, 0.08);
+}
+
+
+/* =========================================
+   BOTTOM FOOTER
+========================================= */
+
+.footer-bottom {
+  text-align: center;
+
+  padding: 0 30px;
+}
+
+
+/* =========================================
+   PRIVACY / TERMS
+========================================= */
+
+.footer-bottom-links {
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  gap: 9px;
+
+  margin-bottom: 15px;
+}
+
+
+.footer-bottom-links a {
+  color: #aaa;
+
+  text-decoration: none;
+
+  font-size: 12px;
+  font-weight: 400;
+
+  transition: color 0.2s ease;
+}
+
+
+.footer-bottom-links a:hover {
+  color: #f3d600;
+}
+
+
+.footer-bottom-links span {
+  color: #555;
+
+  font-size: 12px;
+}
+
+
+/* =========================================
+   COPYRIGHT
+========================================= */
+
+.footer-copyright {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  color: #707070;
+
+  font-size: 11px;
+  font-weight: 400;
+
+  line-height: 1.6;
+}
+
+
+.powered-text {
+  margin-left: 8px;
+
+  color: #707070;
+}
+
+
+.powered-by {
+  display: inline-flex;
+
+  align-items: center;
+}
+
+
+.powered-logo {
+  width: auto;
+
+  height: 25px;
+
+  object-fit: contain;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+  .footer-main {
+    grid-template-columns: 1.3fr 1fr 1fr;
+
+    column-gap: 50px;
+
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+
+  .visit-column {
+    min-width: 250px;
+  }
+
+  .visit-text {
+    white-space: normal;
+  }
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+
+    row-gap: 40px;
+
+    column-gap: 60px;
+  }
+
+
+  .footer-brand {
+    grid-column: 1 / -1;
+
+    max-width: 400px;
+  }
+
+
+  .visit-column {
+    min-width: 0;
+  }
+
+
+  .follow-column {
+    min-width: 0;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .footer {
+    padding: 42px 0 22px;
+  }
+
+
+  .footer-main {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 34px;
+
+    padding: 0 24px 32px;
+  }
+
+
+  .footer-brand {
+    max-width: 100%;
+  }
+
+
+  .brand-name {
+    font-size: 27px;
+
+    margin-bottom: 15px;
+  }
+
+
+  .brand-description {
+    max-width: 300px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+  }
+
+
+  .footer-column {
+    padding: 0;
+  }
+
+
+  .footer-heading {
+    margin-bottom: 16px;
+
+    font-size: 11px;
+  }
+
+
+  .visit-column {
+    min-width: 0;
+  }
+
+
+  .visit-text {
+    white-space: normal;
+
+    font-size: 13px;
+  }
+
+
+  .footer-link {
+    font-size: 13px;
+  }
+
+
+  .directions-wrapper {
+    margin-top: 15px;
+  }
+
+
+  .footer-divider {
+    margin: 0 24px 20px;
+  }
+
+
+  .footer-bottom {
+    padding: 0 20px;
+  }
+
+
+  .footer-bottom-links {
+    gap: 7px;
+
+    margin-bottom: 14px;
+  }
+
+
+  .footer-bottom-links a {
+    font-size: 11px;
+  }
+
+
+  .footer-bottom-links span {
+    font-size: 11px;
+  }
+
+
+  .footer-copyright {
+    font-size: 10px;
+
+    line-height: 1.8;
+  }
+
+
+  .powered-text {
+    margin-left: 4px;
+  }
+
+
+  .powered-logo {
+    height: 23px;
+  }
+
+}

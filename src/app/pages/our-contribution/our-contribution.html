@@ -1,0 +1,152 @@
+<section class="contribution-page">
+
+  <!-- =========================
+       HERO / INTRO
+  ========================== -->
+
+  <section class="contribution-hero">
+
+    <div class="container">
+
+      <div class="hero-content">
+
+        <span class="section-label">
+          OUR CONTRIBUTION
+        </span>
+
+        <h1>
+          Not just chaai.
+          <br>
+          Also, not just business.
+        </h1>
+
+        <p>
+          We built this cafe to prove that everyday choices —
+          a cup, a quick bite, a supplier, and a smile —
+          can quietly reshape a neighborhood.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CONTRIBUTION SECTIONS
+  ========================== -->
+
+  <section class="contribution-sections">
+
+    <div class="container">
+
+      <div
+        class="contribution-item"
+        *ngFor="let contribution of contributions; let i = index"
+        [class.reverse]="i % 2 !== 0"
+      >
+
+        <!-- IMAGE -->
+
+        <div class="contribution-image">
+
+          <div class="image-number">
+            {{ contribution.number }}
+          </div>
+
+          <img
+            [src]="contribution.image"
+            [alt]="contribution.imageAlt"
+          />
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="contribution-content">
+
+          <span class="contribution-number">
+            {{ contribution.number }}
+          </span>
+
+          <h2>
+            {{ contribution.title }}
+          </h2>
+
+          <div class="title-line"></div>
+
+          <p>
+            {{ contribution.description }}
+          </p>
+
+          <p
+            class="contribution-extra"
+            *ngIf="contribution.extra"
+          >
+            {{ contribution.extra }}
+          </p>
+
+
+          <!-- POINTS -->
+
+          <ul
+            class="contribution-points"
+            *ngIf="contribution.points"
+          >
+
+            <li *ngFor="let point of contribution.points">
+              <span class="point-icon">
+                <i class="fa-solid fa-check"></i>
+              </span>
+
+              <span>
+                {{ point }}
+              </span>
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FINAL MESSAGE
+  ========================== -->
+
+  <section class="contribution-ending">
+
+    <div class="container">
+
+      <div class="ending-box">
+
+        <span class="section-label">
+          PEOPLE & PLANET FIRST
+        </span>
+
+        <h2>
+          Small steps.
+          <br>
+          Big changes.
+        </h2>
+
+        <p>
+          We believe every small step leads to big changes.
+          From what we serve to how we source, recycle and
+          give back, every choice matters.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</section>

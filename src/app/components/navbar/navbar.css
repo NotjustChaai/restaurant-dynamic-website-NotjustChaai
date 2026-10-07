@@ -1,0 +1,287 @@
+/* =========================
+   PREMIUM RESTAURANT NAVBAR
+========================= */
+
+.premium-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+
+  z-index: 9999;
+
+  background: transparent;
+
+  padding: 0 55px;
+
+  transition: all 0.4s ease;
+}
+
+/* SCROLL EFFECT */
+.premium-navbar.scrolled {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(10px);
+}
+
+/* INNER */
+.nav-inner {
+  height: 110px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  position: relative;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+}
+
+.nav-logo {
+  height: 85px;
+  object-fit: contain;
+}
+
+/* =========================
+   CENTER ICON BOX
+========================= */
+
+.center-box {
+  position: absolute;
+
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  align-items: center;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  border-radius: 40px;
+
+  overflow: hidden;
+
+  height: 56px;
+
+  background: rgba(255,255,255,0.02);
+}
+
+.center-icon {
+  width: 60px;
+  height: 56px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #fff;
+
+  font-size: 20px;
+
+  transition: 0.3s ease;
+}
+
+.center-icon:first-child {
+  border-right: 1px solid rgba(255,255,255,0.12);
+}
+
+.center-icon:hover {
+  background: rgba(255,255,255,0.08);
+}
+
+/* =========================
+   RIGHT SIDE MENU
+========================= */
+
+.right-side {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+
+  gap: 45px;
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+
+  gap: 38px;
+
+  margin: 0;
+}
+
+.nav-links .nav-link {
+  color: #fff !important;
+
+  font-size: 17px;
+  font-weight: 500;
+
+  padding: 0 !important;
+
+  position: relative;
+
+  transition: 0.3s ease;
+}
+
+.nav-links .nav-link:hover {
+  color: #f3c623 !important;
+}
+
+/* ACTIVE */
+.nav-links .nav-link.active {
+  color: #f3c623 !important;
+}
+
+/* UNDERLINE */
+.nav-links .nav-link.active::after {
+  content: "";
+
+  position: absolute;
+
+  bottom: -10px;
+  left: 0;
+
+  width: 100%;
+  height: 2px;
+
+  background: #f3c623;
+}
+
+/* =========================
+   BOOK BUTTON
+========================= */
+
+.book-btn {
+  background: #f3c623;
+
+  color: #000 !important;
+
+  padding: 18px 38px;
+
+  border-radius: 50px;
+
+  text-decoration: none;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  transition: 0.3s ease;
+}
+
+.book-btn:hover {
+  background: #fff;
+
+  transform: translateY(-2px);
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+.custom-toggler {
+  border: none;
+  background: transparent;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.custom-toggler span {
+  width: 28px;
+  height: 2px;
+
+  background: #fff;
+
+  transition: 0.3s;
+}
+
+/* MOBILE MENU */
+.mobile-menu {
+  position: absolute;
+
+  top: 100%;
+  left: 0;
+
+  width: 100%;
+
+  background: #111;
+
+  padding: 20px;
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition: 0.3s ease;
+}
+
+.mobile-menu.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.mobile-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobile-links li {
+  margin-bottom: 18px;
+}
+
+.mobile-links a {
+  color: #fff;
+  text-decoration: none;
+
+  font-size: 18px;
+}
+
+.mobile-links a.active {
+  color: #f3c623;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 991px) {
+
+  .premium-navbar {
+    padding: 0 20px;
+    background: rgba(0,0,0,0.95);
+  }
+
+  .nav-inner {
+    height: 85px;
+  }
+
+  .nav-logo {
+    height: 60px;
+  }
+
+  .center-box,
+  .right-side {
+    display: none !important;
+  }
+
+  .custom-toggler {
+    display: flex !important;
+  }
+}
+
+@media (min-width: 992px) {
+
+  .custom-toggler {
+    display: none !important;
+  }
+}

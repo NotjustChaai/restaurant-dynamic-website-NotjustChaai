@@ -1,0 +1,100 @@
+<section class="menu-gallery-section py-5">
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="text-center menu-header mb-5">
+
+        <!-- <small class="subtitle">
+          — Our Menu —
+        </small> -->
+
+      <br>
+        <small class="about-subtitle"> — The Regulars' Favorites  — </small>
+
+  <h2 class="about-title text-white">
+ 
+
+  Best Sellers &amp; Must Try
+</h2>
+
+
+      <h3 class="about-desc text-white"> The dishes our neighborhood keeps coming back for. Ordered a hundred times — perfected in
+every serve.</h3>
+
+    </div>
+
+    <!-- GRID -->
+    <div class="menu-grid">
+
+      @for (item of menuItems; track item.id) {
+
+        <div class="menu-card">
+
+          <!-- IMAGE -->
+          <div class="menu-img">
+
+            <img
+              [src]="item.image_url"
+              [alt]="item.title"
+            />
+
+            <!-- PRICE -->
+            <span class="price">
+              ₹{{ item.discounted_price || item.base_price }}
+            </span>
+
+          </div>
+
+          <!-- CONTENT -->
+          <div class="menu-content">
+
+            <div class="menu-top">
+
+              <h3>
+                {{ item.title }}
+              </h3>
+
+            </div>
+
+            <p>
+              {{ item.description }}
+            </p>
+
+            <button
+              class="order-btn"
+              (click)="openOrderDialog(item); $event.stopPropagation()"
+            >
+              Order Now →
+            </button>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- BUTTON -->
+    <div class="text-center mt-5" *ngIf="showButton">
+
+      <button
+        class="view-btn"
+        (click)="openFullMenu()"
+      >
+        View Full Menu
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- DIALOG -->
+<app-order-dialog
+  *ngIf="selectedItem"
+  [item]="selectedItem"
+  (close)="closeOrderDialog()"
+></app-order-dialog>

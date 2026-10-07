@@ -1,0 +1,992 @@
+<section
+  class="hero-section"
+  [ngStyle]="{
+    'background-image': 'url(' + heroBg + ')',
+    'background-size': 'cover',
+    'background-position': 'center',
+  }"
+>
+  <!-- Overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Content -->
+  <div class="hero-content text-center">
+
+    <div class="award-badge">
+  <i class="fa-solid fa-trophy"></i>
+  <span>AWARD-WINNING CAFE • 2025</span>
+</div>
+
+    <!-- Banner Title -->
+    <h1 class="hero-title" [class.animate]="animateText" style="color: #fff">
+      {{ banners[currentBannerIndex]?.title }}
+    </h1>
+
+    <!-- Short Description -->
+    <p class="hero-description" [class.animate]="animateText">
+      {{ banners[currentBannerIndex]?.short_description }}
+    </p>
+
+    <!-- Buttons -->
+    <div class="hero-buttons">
+      <a
+        [href]="appUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn secondary"
+      >
+    ORDER NOW
+      </a>
+
+      <a
+        [href]="websiteUrl"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn secondary"
+      >
+         EXPLORE THE MENU
+      </a>
+    </div>
+  </div>
+
+  <!-- Slider Dots -->
+  <div class="hero-dots">
+    <span
+      *ngFor="let b of banners; let i = index"
+      class="dot"
+      [class.active]="i === currentBannerIndex"
+      (click)="goToSlide(i)"
+    ></span>
+  </div>
+</section>
+
+<section class="home-about" *ngIf="aboutData">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- Left Image -->
+      <div class="col-lg-6 col-md-6">
+        <div class="about-img">
+          <img
+            src="assets/menu/mos.png"
+            alt="About Restaurant"
+          />
+        </div>
+      </div>
+
+      <!-- Right Content -->
+      <div class="col-lg-6 col-md-6">
+    <div class="about-content">
+
+  <small class="about-subtitle">
+    — About Us —
+  </small>
+
+  <ng-container *ngIf="aboutData?.cooking_description as description">
+
+    <!-- First Paragraph -->
+    <p class="about-desc">
+      {{ description.split('Pocket friendly')[0].trim() }}
+    </p>
+
+    <!-- Second Paragraph -->
+    <p class="about-desc about-desc-second">
+      Pocket friendly{{ description.split('Pocket friendly')[1] }}
+    </p>
+
+  </ng-container>
+
+</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="home-about" *ngIf="aboutData">
+
+  <div class="container">
+
+    <div class="row align-items-center g-5">
+
+      <!-- LEFT CONTENT -->
+      <div class="col-lg-6">
+
+        <small class="about-subtitle">
+          — The Menu —
+        </small>
+
+        <h2 class="about-title">
+          An Inclusive table - for food lovers &amp; the curious
+        </h2>
+
+        <p class="about-desc">
+          Every recipe is built from a single question: what would we serve our grandmother?
+          Guilt-Free, Lactose Free, Vegan, and Sugar Free options are marked clearly. Just ask!
+        </p>
+
+        <p class="about-desc">
+          Where craving also meet cautious living.
+        </p>
+
+      </div>
+
+      <!-- RIGHT IMAGE -->
+      <div class="col-lg-6">
+
+        <div class="about-img">
+          <img
+            src="assets/menu/u.png"
+            alt="About Restaurant"
+            class="img-fluid"
+          />
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<app-menusection [menuItems]="menuItems" [showButton]="false">
+</app-menusection>
+
+<section class="awards-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="awards-header ">
+
+      <span class="section-label">
+         —  AWARD-WINNING — 
+      </span>
+
+      <h2 class="section-title">
+        Recognition, poured
+           over the years.
+   
+      </h2>
+
+      <p class="section-description">
+    We didn't set out to win awards. We set out to create new experiences. The trophies came along.
+      </p>
+
+    </div>
+
+    <!-- Awards -->
+
+    <div class="row g-4 mt-4">
+
+      <div class="col-lg-4 col-md-6" *ngFor="let award of awards">
+
+        <div class="award-card">
+
+          <div class="award-year">
+
+            <i class="fa-solid fa-award"></i>
+
+            {{ award.year }}
+
+          </div>
+
+          <h4>
+            {{ award.title }}
+          </h4>
+
+          <p>
+            {{ award.organization }}
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="award-section py-5">
+  <div class="container">
+
+    <!-- Heading -->
+    <div class="row align-items-center mb-5">
+      <div class="col-lg-8">
+        <span class="section-tag">  — ON INSTAGRAM   — </span>
+        <h2 class="section-title">
+          Award Moments & Behind-the-Scenes
+        </h2>
+      </div>
+
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a href="https://www.instagram.com/notjustchaai/"
+           target="_blank"
+           class="btn-instagram">
+          <i class="fab fa-instagram me-2"></i>
+          Follow @notjustchaai
+        </a>
+      </div>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Reel 1 -->
+      <div class="col-lg-4 col-md-6">
+        <a
+          href="https://www.instagram.com/p/DSUu1ouj86y/"
+          target="_blank"
+          class="media-card">
+
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            class="media-video">
+
+            <source src="assets/home/v1.mp4" type="video/mp4">
+
+          </video>
+
+          <div class="play-overlay">
+            <i class="fas fa-play"></i>
+          </div>
+
+        </a>
+      </div>
+
+      <!-- Award Image -->
+      <div class="col-lg-4 col-md-6">
+
+        <a
+          href="assets/home/FoodIconAwards.jpg"
+          target="_blank"
+          class="media-card">
+
+          <img
+            src="assets/home/FoodIconAwards.jpg"
+            class="media-image"
+            alt="Award">
+
+          <div class="zoom-overlay">
+            <i class="fas fa-search-plus"></i>
+          </div>
+
+        </a>
+
+      </div>
+
+      <!-- Reel 2 -->
+      <div class="col-lg-4 col-md-6">
+
+        <a
+          href="https://www.instagram.com/p/DO9BN4lkwsk/"
+          target="_blank"
+          class="media-card">
+
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            class="media-video">
+
+            <source src="assets/home/v2.mp4" type="video/mp4">
+
+          </video>
+
+          <div class="play-overlay">
+            <i class="fas fa-play"></i>
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<section class="space-section">
+  <div class="container">
+
+    <div class="row align-items-center gy-5">
+
+      <!-- Left Content -->
+      <div class="col-lg-5">
+
+        <span class="section-label">   —  THE SPACE   — </span>
+
+        <h2 class="space-title">
+          Warm Lights,<br>
+          Aesthetic Interior,<br>
+          Cozy Vibes.
+        </h2>
+
+        <div class="title-line"></div>
+
+        <div class="space-content">
+
+          <p class="space-description">
+       Designed for slow afternoons, first dates and second drafts. 
+A perfect hangout spot to relax, unwind, and connect. Offering a very welcoming and comfortable atmosphere.
+
+          </p>
+<!-- 
+          <div class="space-features">
+
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              Cozy Interior
+            </div>
+
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              Warm Lighting
+            </div>
+
+            <div class="feature-item">
+              <i class="fas fa-check-circle"></i>
+              Relaxing Atmosphere
+            </div>
+
+          </div> -->
+
+          
+
+        </div>
+
+      </div>
+
+      <!-- Right Image -->
+
+      <div class="col-lg-7 d-flex justify-content-lg-end">
+
+        <div class="space-image">
+
+          <img
+            src="assets/home/no.jpg"
+            alt="The Space">
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- <section class="feature-modern-section py-5 bg-black">
+  <div class="container">
+ 
+
+
+    <div class="feature-section">
+      <h2 class="section-title" style="color: #f3c623">Our Exclusive Items</h2>
+
+      <div class="feature-grid">
+        <div class="feature-item" *ngFor="let item of features">
+    
+          <div class="feature-img-wrapper">
+            <img
+              [src]="item.image_url || 'assets/home/menu_banner.jpg'"
+              alt="feature"
+            />
+          </div>
+
+    
+          <div class="feature-card">
+            <h4 class="text-white">{{ item.title }}</h4>
+            <p class="text-white">{{ item.description }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+<section class="gallery-section py-3">
+  <div class="container text-center">
+
+    <small class="section-title text-white">
+      — Ambience —
+    </small>
+
+    <small class="subtitle py-1"></small>
+
+    <div class="gallery-slider">
+
+      <div
+        class="gallery-track"
+        [style.transform]="'translateX(' + translateX + 'px)'"
+      >
+
+        <div
+          class="gallery-item"
+          *ngFor="let image of ambienceImages; let i = index"
+          [class.active]="i === centerIndex"
+        >
+
+          <img
+            [src]="image"
+            alt="Not Just Chai Ambience"
+          />
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- =====================================================
+     VIDEO POPUP MODAL
+===================================================== -->
+
+<div
+  class="video-modal"
+  *ngIf="isVideoModalOpen"
+  (click)="closeVideoOnBackdrop($event)"
+>
+
+  <div class="video-modal-content">
+
+    <!-- CLOSE BUTTON -->
+    <button
+      type="button"
+      class="video-close"
+      (click)="closeVideo()"
+      aria-label="Close video"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+
+    <!-- VIDEO -->
+    <div class="video-wrapper">
+
+      <iframe
+        *ngIf="selectedVideo"
+        [src]="selectedVideo"
+        [title]="selectedVideoTitle"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen
+      ></iframe>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- 
+<section class="download-app-section py-5 position-relative">
+
+  <img src="assets/home/m.png" alt="bg" class="download-app-bg" />
+
+  <div class="container position-relative" style="z-index: 2">
+    <div class="row align-items-center gy-5">
+     
+      <div
+        class="col-12 col-md-10 col-lg-6 mx-auto mx-lg-0 text-center text-lg-start"
+        data-aos="fade-right"
+        data-aos-duration="1000"
+      >
+        <div class="download-app-content">
+          
+          <div
+            class="download-app-label mb-3 justify-content-center justify-content-lg-start"
+          >
+            <span>TASTY MENU</span>
+            <span class="label-line"></span>
+          </div>
+
+          <h2 class="download-app-heading mb-3">
+            Fast & Fresh Food <br />
+            Download App <br />
+            Order Now!
+          </h2>
+
+          
+          <div
+            class="download-app-links mt-4 d-flex flex-wrap justify-content-center justify-content-lg-start gap-3"
+          >
+            <a
+              [href]="appUrl"
+              target="_blank"
+              class="app-link-btn d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-phone"></i>
+              <span>APP</span>
+            </a>
+
+            <a
+              [href]="websiteUrl"
+              target="_blank"
+              class="app-link-btn d-flex align-items-center justify-content-center"
+            >
+              <i class="bi bi-globe2"></i>
+              <span>WEBSITE</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      
+      <div
+        class="col-12 col-md-8 col-lg-6 mx-auto text-center"
+        data-aos="fade-left"
+        data-aos-duration="1000"
+      >
+        <div class="download-app-mockup">
+          <img
+            src="assets/home/Mobile Mockup.png"
+            alt="Mobile App"
+            class="img-fluid"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section> -->
+
+
+
+<section class="testimonial-section">
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="testimonial-header mb-5">
+
+      <div class="header-left">
+        <!-- <span class="testimonial-label">
+          TESTIMONIALS
+        </span> -->
+            <p class="testimonial-label">
+         — CUSTOMER VOICE —
+        </p>
+
+        <h2 class="testimonial-title">
+              What the neighbourhood is saying.
+         
+        </h2>
+
+    
+      </div>
+
+      <!-- Google Rating Box -->
+      <div class="google-rating-box">
+
+        <div class="rating-left">
+          <h3>4.8</h3>
+
+          <div class="stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star-half-stroke"></i>
+          </div>
+        </div>
+
+        <div class="rating-right">
+
+          <div class="google-title">
+            <i class="fab fa-google"></i>
+            Google Reviews
+          </div>
+
+          <small>Verified Reviews</small>
+
+          <a
+            href="https://g.page/r/CSjVyR0OklwYECE/review"
+            target="_blank">
+
+            Read on Google
+            <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CARDS -->
+    <div class="row g-4">
+
+      <div
+        class="col-lg-4 col-md-6"
+        *ngFor="let item of testimonials">
+
+        <div class="testimonial-card">
+
+          <div class="quote-icon">
+            <i class="fa-solid fa-quote-right"></i>
+          </div>
+
+          <p class="testimonial-text">
+            "{{ item.description }}"
+          </p>
+
+          <div class="stars mb-3">
+            <i
+              class="fa-solid fa-star"
+              *ngFor="let star of getStars('5')">
+            </i>
+          </div>
+
+          <div class="user-info">
+
+            <img
+              [src]="item.image_url || 'assets/home/man.jpg'"
+              class="user-img">
+
+            <div>
+
+              <h6>{{ item.name }}</h6>
+
+              <small>Happy Customer</small>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- =====================================================
+     OUR CONTRIBUTION SECTION
+===================================================== -->
+
+<section class="home-contribution">
+
+  <div class="contribution-container">
+
+    <div class="contribution-grid">
+
+      <!-- LEFT SIDE -->
+      <div class="contribution-left">
+
+        <span class="testimonial-label">
+         — OUR CONTRIBUTION —
+        </span>
+
+        <h2 class="contribution-title">
+          Not just chaai.
+          <br>
+          Also, not just
+          <br>
+          business.
+        </h2>
+
+        <p class="contribution-description">
+          We built this cafe to prove that everyday choices — a cup,
+          a supplier, a smile — can quietly reshape a neighbourhood.
+        </p>
+
+        <!-- IMAGE -->
+        <div class="contribution-image">
+          <img
+            src="assets/contribution/4.jpg"
+            alt="Our Contribution"
+          />
+        </div>
+
+      </div>
+
+
+      <!-- RIGHT SIDE -->
+      <div class="contribution-cards">
+
+        <!-- CARD 1 -->
+        <div class="contribution-card">
+
+          <div class="contribution-icon">
+            <i class="fa-solid fa-leaf"></i>
+          </div>
+
+          <h3>
+            Compostable, always
+          </h3>
+
+          <p>
+Every cup, straw and takeaway box is 100% compostable. Zero single-use plastic since day one.
+Proud member of Zomato's Plastic Free Future Program
+
+          </p>
+
+        </div>
+
+
+        <!-- CARD 2 -->
+        <div class="contribution-card">
+
+          <div class="contribution-icon">
+            <i class="fa-solid fa-seedling"></i>
+          </div>
+
+          <h3>
+           Community give-back
+          </h3>
+
+          <p>
+        We joined in hand with Homeless Foundation on 14th November 2025 on the streets of Delhi for homeless children, to celebrate the innocence, joy, and to highlight their rights to education, health and safety.
+          </p>
+
+        </div>
+
+
+        <!-- CARD 3 -->
+        <div class="contribution-card">
+
+          <div class="contribution-icon">
+            <i class="fa-solid fa-hand-holding-heart"></i>
+          </div>
+
+          <h3>
+      Zero-waste kitchen
+          </h3>
+
+          <p>
+       To support environmental footprint and for social impact, we have a partnership with English Oven for bakery goods, to reduce wastage of unused and expired breads. 
+          </p>
+
+        </div>
+
+
+        <!-- CARD 4 -->
+        <div class="contribution-card">
+
+          <div class="contribution-icon">
+            <i class="fa-solid fa-recycle"></i>
+          </div>
+
+          <h3>
+        Promoting Sustainability in Neighborhood
+          </h3>
+
+          <p>
+Moving one step closer to our "People & Planet First" mission, in Feb 2026 we signed a MoU with 3RZero Waste Management to participate in sustainability across Delhi/NCR! 
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =====================================================
+     MEDIA TALK SECTION
+===================================================== -->
+
+<section class="media-section">
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="media-header">
+
+      <span class="media-label">
+        — THE MEDIA TALK —
+      </span>
+
+      <h2>
+        Stories worth sharing.
+      </h2>
+
+      <p>
+        From conversations to features,
+        here's a glimpse of Not Just Chaai
+        beyond the cafe.
+      </p>
+
+    </div>
+
+
+    <!-- MEDIA CARDS -->
+    <div class="media-grid">
+
+      <div
+        class="media-card"
+        *ngFor="let media of mediaItems"
+        (click)="openVideo(media)"
+        tabindex="0"
+        role="button"
+      >
+
+        <!-- THUMBNAIL -->
+        <div class="media-thumbnail">
+
+          <img
+            [src]="media.thumbnail"
+            [alt]="media.title"
+            loading="lazy"
+          />
+
+          <!-- OVERLAY -->
+          <div class="media-overlay"></div>
+
+          <!-- PLAY BUTTON -->
+          <div class="play-button">
+            <i class="fa-solid fa-play"></i>
+          </div>
+
+        </div>
+
+
+  
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- 
+<section class="contribution-section py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+        
+            <h2 class="section-title">
+                Not Just Chaai.<br>
+                Also, Not Just Business.
+            </h2>
+
+            <p class="section-description">
+                We built this cafe to prove that everyday choices —
+                a cup, a quick bite, a supplier, and a smile —
+                can quietly reshape a neighbourhood.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+       
+
+            <div class="col-lg-6">
+
+                <div class="contribution-card">
+
+                    <div class="icon-box">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+
+                    <h4>Compostable, Always</h4>
+
+                    <p>
+                        Every cup, straw and takeaway box is
+                        100% compostable. Zero single-use plastic
+                        since day one.
+                    </p>
+
+                    <span class="badge-text">
+                        Proud Member of Zomato Plastic Free Future Program
+                    </span>
+
+                </div>
+
+            </div>
+
+      
+
+            <div class="col-lg-6">
+
+                <div class="contribution-card">
+
+                    <div class="icon-box">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+
+                    <h4>Community Give-back</h4>
+
+                    <p>
+                        We partnered with the Homeless Foundation
+                        to celebrate Children's Day by supporting
+                        education, health and safety for homeless children.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="contribution-card">
+
+                    <div class="icon-box">
+                        <i class="fa-solid fa-recycle"></i>
+                    </div>
+
+                    <h4>Zero-Waste Kitchen</h4>
+
+                    <p>
+                        Through partnerships with English Oven
+                        and BYUFUEL, we reduce food waste and
+                        recycle used cooking oil responsibly.
+                    </p>
+
+                </div>
+
+            </div>
+
+        
+            <div class="col-lg-6">
+
+                <div class="contribution-card">
+
+                    <div class="icon-box">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+
+                    <h4>Promoting Sustainability</h4>
+
+                    <p>
+                        In partnership with 3R Zero Waste Management,
+                        we support e-waste collection, sustainable
+                        living and responsible resource management
+                        across Delhi/NCR.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section> -->
+

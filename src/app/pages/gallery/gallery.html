@@ -1,0 +1,42 @@
+<section class="gallery-section py-5">
+  <div class="container">
+    <!-- Heading -->
+    <div class="text-center mb-5 mt-5">
+      <h2 class="gallery-title text-white">
+        Signature Flavors & Culinary Moments
+      </h2>
+
+      <p class="gallery-desc text-white">
+        Discover a collection of exquisite dishes crafted with authentic
+        flavors, premium ingredients, and unforgettable dining experiences.
+      </p>
+    </div>
+
+    <!-- Loader -->
+    <div *ngIf="isLoading" class="text-center py-5">Loading gallery...</div>
+
+    <!-- Error -->
+    <div *ngIf="error" class="text-danger text-center">
+      Failed to load gallery
+    </div>
+
+    <!-- MASONRY GRID -->
+
+    <div class="lux-gallery-grid" *ngIf="!isLoading && !error">
+      <div class="lux-gallery-card" *ngFor="let item of galleryItems">
+        <img
+          [src]="item.image_url || 'assets/default.jpg'"
+          [alt]="item.title"
+        />
+
+        <div class="lux-overlay">
+          <div class="lux-content">
+            <h3>
+              {{ item.title }}
+            </h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,639 @@
+/* =====================================================
+   OUR CONTRIBUTION PAGE
+===================================================== */
+
+.contribution-page {
+  background: #faf8f3;
+  color: #222;
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.contribution-hero {
+  background: #4d6537;
+  min-height: 560px;
+
+  display: flex;
+  align-items: center;
+
+  padding: 150px 0 100px;
+
+  position: relative;
+}
+
+.contribution-hero::after {
+  content: "";
+  position: absolute;
+
+  width: 320px;
+  height: 320px;
+
+  right: -100px;
+  bottom: -120px;
+
+  border-radius: 50%;
+
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.section-label {
+  display: inline-block;
+
+  color: #f3c623;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+  text-transform: uppercase;
+
+  margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  color: #fff;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 72px;
+  font-weight: 400;
+
+  line-height: 1.02;
+
+  margin: 0 0 30px;
+}
+
+.hero-content p {
+  color: rgba(255, 255, 255, 0.85);
+
+  font-size: 18px;
+  line-height: 1.8;
+
+  max-width: 680px;
+
+  margin: 0;
+}
+
+
+/* =====================================================
+   CONTRIBUTION SECTIONS
+===================================================== */
+
+.contribution-sections {
+  padding: 110px 0 80px;
+}
+
+.contribution-item {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 80px;
+
+  align-items: center;
+
+  margin-bottom: 120px;
+}
+
+.contribution-item:last-child {
+  margin-bottom: 30px;
+}
+
+
+/* Alternate Layout */
+
+.contribution-item.reverse .contribution-image {
+  order: 2;
+}
+
+.contribution-item.reverse .contribution-content {
+  order: 1;
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.contribution-image {
+  position: relative;
+
+  height: 500px;
+
+  overflow: hidden;
+
+  background: #e8e5dc;
+}
+
+.contribution-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: contain;
+
+  transition: transform 0.6s ease;
+}
+
+.contribution-image:hover img {
+  transform: scale(1.04);
+}
+
+
+/* Number on image */
+
+.image-number {
+  position: absolute;
+
+  top: 20px;
+  left: 20px;
+
+  z-index: 2;
+
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #b0212d;
+
+  color: #fff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: 1px;
+}
+
+
+/* =====================================================
+   CONTENT
+===================================================== */
+
+.contribution-content {
+  max-width: 600px;
+}
+
+.contribution-number {
+  color: #b0212d;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+}
+
+.contribution-content h2 {
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 48px;
+  font-weight: 400;
+
+  line-height: 1.15;
+
+  color: #222;
+
+  margin: 14px 0 18px;
+}
+
+.title-line {
+  width: 60px;
+  height: 3px;
+
+  background: #b0212d;
+
+  margin-bottom: 25px;
+}
+
+.contribution-content p {
+  color: #5e5e5e;
+
+  font-size: 17px;
+
+  line-height: 1.85;
+
+  margin-bottom: 20px;
+}
+
+.contribution-extra {
+  color: #3f3f3f !important;
+
+  font-weight: 500;
+}
+
+
+/* =====================================================
+   POINTS
+===================================================== */
+
+.contribution-points {
+  list-style: none;
+
+  padding: 0;
+  margin: 25px 0 0;
+}
+
+.contribution-points li {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 14px;
+
+  margin-bottom: 16px;
+
+  color: #555;
+
+  font-size: 16px;
+
+  line-height: 1.6;
+}
+
+.point-icon {
+  flex-shrink: 0;
+
+  width: 27px;
+  height: 27px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #4d6537;
+
+  color: #fff;
+
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   FINAL SECTION
+===================================================== */
+
+.contribution-ending {
+  background: #4d6537;
+
+  padding: 100px 0;
+}
+
+.ending-box {
+  max-width: 800px;
+
+  margin: auto;
+
+  text-align: center;
+}
+
+.ending-box .section-label {
+  margin-bottom: 20px;
+}
+
+.ending-box h2 {
+  color: #fff;
+
+  font-family: Georgia, "Times New Roman", serif;
+
+  font-size: 62px;
+  font-weight: 400;
+
+  line-height: 1.05;
+
+  margin: 0 0 25px;
+}
+
+.ending-box p {
+  color: rgba(255, 255, 255, 0.85);
+
+  max-width: 650px;
+
+  margin: auto;
+
+  font-size: 18px;
+
+  line-height: 1.8;
+}
+
+
+/* =====================================================
+   LARGE DESKTOP
+===================================================== */
+
+@media (max-width: 1200px) {
+
+  .hero-content h1 {
+    font-size: 62px;
+  }
+
+  .contribution-item {
+    gap: 55px;
+  }
+
+  .contribution-image {
+    height: 450px;
+  }
+
+  .contribution-content h2 {
+    font-size: 42px;
+  }
+
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 991px) {
+
+  .contribution-hero {
+    min-height: 500px;
+
+    padding: 140px 0 80px;
+  }
+
+  .hero-content h1 {
+    font-size: 52px;
+  }
+
+  .hero-content p {
+    font-size: 17px;
+  }
+
+
+  .contribution-sections {
+    padding: 80px 0 50px;
+  }
+
+  .contribution-item {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 35px;
+
+    margin-bottom: 80px;
+  }
+
+  .contribution-image {
+    height: 400px;
+  }
+
+  .contribution-content h2 {
+    font-size: 36px;
+  }
+
+  .contribution-content p {
+    font-size: 16px;
+  }
+
+  .contribution-points li {
+    font-size: 15px;
+  }
+
+
+  .ending-box h2 {
+    font-size: 50px;
+  }
+
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 767px) {
+
+  .contribution-hero {
+    min-height: auto;
+
+    padding: 120px 0 70px;
+  }
+
+  .hero-content {
+    text-align: center;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+
+    line-height: 1.08;
+
+    margin-bottom: 22px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+
+    line-height: 1.75;
+  }
+
+
+  /* Sections */
+
+  .contribution-sections {
+    padding: 60px 0 30px;
+  }
+
+  .contribution-item {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 30px;
+
+    margin-bottom: 75px;
+  }
+
+
+  /* Reset alternating order on mobile */
+
+  .contribution-item.reverse .contribution-image,
+  .contribution-item.reverse .contribution-content {
+    order: initial;
+  }
+
+
+  .contribution-image {
+    width: 100%;
+
+    height: 350px;
+  }
+
+  .image-number {
+    width: 48px;
+    height: 48px;
+
+    top: 15px;
+    left: 15px;
+  }
+
+
+  .contribution-content {
+    max-width: 100%;
+  }
+
+  .contribution-content h2 {
+    font-size: 34px;
+
+    line-height: 1.15;
+
+    margin-top: 12px;
+  }
+
+  .contribution-content p {
+    font-size: 15px;
+
+    line-height: 1.8;
+  }
+
+  .contribution-extra {
+    margin-top: 10px;
+  }
+
+  .contribution-points {
+    margin-top: 20px;
+  }
+
+  .contribution-points li {
+    font-size: 14px;
+
+    gap: 10px;
+  }
+
+  .point-icon {
+    width: 24px;
+    height: 24px;
+
+    font-size: 9px;
+  }
+
+
+  /* Final */
+
+  .contribution-ending {
+    padding: 70px 20px;
+  }
+
+  .ending-box h2 {
+    font-size: 40px;
+  }
+
+  .ending-box p {
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+}
+
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+  .contribution-hero {
+    padding: 110px 0 60px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-content p {
+    font-size: 14px;
+  }
+
+
+  .contribution-sections {
+    padding-top: 50px;
+  }
+
+  .contribution-item {
+    margin-bottom: 65px;
+  }
+
+  .contribution-image {
+    height: 280px;
+  }
+
+  .contribution-content h2 {
+    font-size: 29px;
+  }
+
+  .contribution-content p {
+    font-size: 14px;
+  }
+
+  .contribution-points li {
+    font-size: 13px;
+  }
+
+  .ending-box h2 {
+    font-size: 34px;
+  }
+
+}
+/* =========================
+   CENTER HERO CONTENT
+========================= */
+
+.contribution-hero {
+  min-height: 600px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.contribution-hero .container {
+  width: 100%;
+}
+
+.contribution-hero .hero-content {
+  max-width: 900px;
+
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.contribution-hero .hero-content h1 {
+  text-align: center;
+}
+
+.contribution-hero .hero-content p {
+  max-width: 750px;
+  margin: 0 auto;
+
+  text-align: center;
+}
+
+.contribution-hero .section-label {
+  text-align: center;
+}

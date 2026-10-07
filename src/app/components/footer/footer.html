@@ -1,0 +1,204 @@
+<footer class="footer">
+
+  <div class="container">
+
+    <!-- =========================
+         MAIN FOOTER
+    ========================== -->
+    <div class="footer-main">
+
+      <!-- BRAND -->
+      <div class="footer-brand">
+
+<div class="brand-name">
+  <span>Not Just Chaai</span>
+  
+</div>
+        <p class="brand-description">
+      Savor the Fusion Revolution Beyond the Cup.  
+        </p>
+
+      </div>
+
+
+      <!-- VISIT -->
+      <div class="footer-column visit-column">
+
+        <h6 class="footer-heading">
+          VISIT
+        </h6>
+
+        <!-- Static Opening Hours -->
+        <div class="visit-item">
+          <span class="visit-text">
+            Mon-Sun : 12:30 PM - 01:00 AM
+          </span>
+        </div>
+
+        <!-- Phone -->
+        <div class="visit-item">
+          <a
+            [href]="'tel:+91' + aboutData?.phone"
+            class="footer-link"
+          >
+            +91 {{ aboutData?.phone }}
+          </a>
+        </div>
+
+        <!-- Email -->
+        <div class="visit-item">
+          <a
+            [href]="'mailto:' + aboutData?.email"
+            class="footer-link"
+          >
+            {{ aboutData?.email }}
+          </a>
+        </div>
+
+        <!-- Directions -->
+        <div class="directions-wrapper">
+
+          <a
+            href="https://maps.app.goo.gl/XTA3yfqszTy2nobJ9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="directions-link"
+          >
+            <i class="fa fa-map-marker-alt"></i>
+            <span>Directions</span>
+          </a>
+
+        </div>
+
+      </div>
+
+
+ <!-- FOLLOW -->
+<div class="footer-column follow-column">
+
+  <h6 class="footer-heading">
+    FOLLOW
+  </h6>
+
+  <!-- Instagram -->
+  <a
+    *ngIf="aboutData?.instagram_url"
+    [href]="aboutData?.instagram_url"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="social-link"
+  >
+    <img
+      src="assets/footer/instagram.svg"
+      alt="Instagram"
+    />
+
+    <span>@notjustchaai</span>
+  </a>
+
+
+  <!-- Facebook -->
+  <a
+    *ngIf="aboutData?.facebook_url"
+    [href]="aboutData?.facebook_url"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="social-link"
+  >
+    <img
+      src="assets/footer/fb.png"
+      alt="Facebook"
+    />
+
+    <span>Facebook</span>
+  </a>
+
+
+  <!-- LinkedIn -->
+  <a
+    *ngIf="aboutData?.linkedin_url"
+    [href]="aboutData?.linkedin_url"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="social-link"
+  >
+    <i class="fa-brands fa-linkedin"></i>
+
+    <span>LinkedIn</span>
+  </a>
+
+</div>
+
+    </div>
+
+
+    <!-- =========================
+         DIVIDER
+    ========================== -->
+
+    <div class="footer-divider"></div>
+
+
+    <!-- =========================
+         BOTTOM FOOTER
+    ========================== -->
+
+    <div class="footer-bottom">
+
+      <!-- Privacy / Terms -->
+      <div class="footer-bottom-links">
+
+        <a
+          href="/not-just-chaai/privacy-policy"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Privacy Policy
+        </a>
+
+        <span>|</span>
+
+        <a
+          href="/not-just-chaai/terms-and-conditions"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Terms &amp; Conditions
+        </a>
+
+      </div>
+
+
+      <!-- Copyright -->
+      <div class="footer-copyright">
+
+        <span>
+          © 2026 {{ restaurantName }}, All Rights Reserved.
+        </span>
+<!-- 
+        <span class="powered-text">
+          Powered By
+        </span>
+
+        <a
+          href="https://waayu.app"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="powered-by"
+        >
+
+          <img
+            src="assets/footer/image1.png"
+            alt="Waayu"
+            class="powered-logo"
+          />
+
+        </a> -->
+
+      </div>
+
+    </div>
+
+  </div>
+
+</footer>

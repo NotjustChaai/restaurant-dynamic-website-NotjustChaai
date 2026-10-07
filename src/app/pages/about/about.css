@@ -1,0 +1,1270 @@
+.menu-banner {
+  position: relative;
+  width: 100%;
+  height: 400px; /* 👈 FIX HEIGHT */
+  overflow: hidden;
+}
+
+/* Image control */
+.menu-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* 🔥 MAGIC */
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+/* Center text */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.banner-text h1 {
+  color: #000;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.about-cooking {
+  background: #fff9db;
+  color: #000;
+  position: relative;
+  overflow: hidden;
+}
+
+/* SUBTITLE */
+.subtitle {
+  letter-spacing: 3px;
+  font-size: 18px;
+  color: #aaa;
+}
+
+/* TITLE */
+.main-title {
+  font-size: 42px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+/* RED HIGHLIGHT */
+.highlight {
+  color: #b91c2d;
+}
+
+/* DESCRIPTION */
+.desc {
+  max-width: 700px;
+  color: #000;
+  line-height: 1.8;
+}
+
+/* FEATURE CARD */
+.feature-card {
+  background: #b91c2d;
+  padding: 25px;
+  border-radius: 12px;
+  transition: 0.4s;
+  height: 100%;
+  color: white;
+}
+
+.feature-card img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+
+  /* 👇 THIS IS IMPORTANT */
+  filter: none; /* remove old filter */
+}
+
+.feature-card h5 {
+  margin-top: 10px;
+}
+
+.feature-card {
+  background: #b91c2d;
+  color: #fff;
+}
+
+/* HOVER EFFECT */
+.feature-card:hover {
+  transform: translateY(-8px);
+  background: #b91c2d;
+  color: #fff;
+}
+
+.feature-card:hover p {
+  color: #fff;
+}
+/* =============================
+   WRAPPER
+============================= */
+.story-vision {
+  position: relative;
+  min-height: 750px; /* ✅ FIXED (no more cut) */
+  overflow: hidden;
+  background: #000;
+}
+
+/* =============================
+   IMAGES (LEFT & RIGHT)
+============================= */
+.sv-img {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  z-index: 1;
+}
+
+.sv-left {
+  left: 0;
+}
+
+.sv-right {
+  right: 0;
+}
+
+.sv-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* =============================
+   BLACK TRIANGLES (CROSS EFFECT)
+============================= */
+.sv-content {
+  position: absolute;
+  width: 100%;
+  color: #fff;
+  z-index: 2;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* TOP TRIANGLE */
+.sv-top {
+  top: 0;
+  height: 50%;
+  background: #000;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  display: flex;
+  align-items: flex-start; /* ✅ FIX */
+  justify-content: center;
+  padding-top: 80px; /* ✅ spacing */
+}
+
+/* BOTTOM TRIANGLE */
+.sv-bottom {
+  bottom: 0;
+  height: 50%;
+  background: #000;
+  clip-path: polygon(0 100%, 100% 100%, 50% 0);
+  display: flex;
+  align-items: flex-end; /* ✅ FIX */
+  justify-content: center;
+  padding-bottom: 80px; /* ✅ spacing */
+}
+
+/* =============================
+   TEXT STYLING
+============================= */
+.sv-small {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #ccc;
+  margin-bottom: 5px;
+}
+
+.sv-content h2 {
+  color: #f59d21;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.sv-desc {
+  max-width: 550px; /* ✅ tighter = no edge cut */
+  margin: auto;
+  color: #bbb;
+  line-height: 1.8;
+  font-size: 14px;
+  padding: 0 20px; /* ✅ safety spacing */
+}
+
+/* =============================
+   RESPONSIVE (VERY IMPORTANT)
+============================= */
+@media (max-width: 768px) {
+  .story-vision {
+    min-height: auto;
+  }
+
+  .sv-img {
+    position: relative;
+    width: 100%;
+    height: 250px;
+  }
+
+  .sv-content {
+    position: relative;
+    clip-path: none;
+    height: auto;
+    padding: 40px 20px;
+  }
+
+  .sv-top,
+  .sv-bottom {
+    clip-path: none;
+    align-items: center;
+    padding: 40px 20px;
+  }
+}
+
+/* =============================
+   MISSION BACKGROUND (OVAL)
+============================= */
+.mission-section {
+  background: #b91c2d;
+  border-radius: 50% / 15%;
+  overflow: hidden;
+}
+
+/* Letter spacing fix */
+.letter-spacing {
+  letter-spacing: 3px;
+}
+
+/* =============================
+   ICON BOX
+============================= */
+.icon-box {
+  width: 80px;
+  height: 80px;
+  background: #fff;
+  border-radius: 12px;
+  border: 2px solid #333;
+  transition: 0.3s;
+}
+
+.icon-box img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+/* =============================
+   HOVER EFFECT
+============================= */
+.mission-card:hover .icon-box {
+  transform: scale(1.1);
+  border-color: #f59d21; /* Bootstrap warning color */
+}
+
+/* =============================
+   MOBILE FIX
+============================= */
+@media (max-width: 768px) {
+  .mission-section {
+    border-radius: 0; /* remove oval for mobile */
+  }
+}
+
+/* =============================
+   SECTION BACKGROUND
+============================= */
+.location-section {
+  background: #fff;
+}
+
+/* =============================
+   MAP BOX
+============================= */
+.map-box {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 2px solid #222;
+}
+
+/* =============================
+   TEXT
+============================= */
+.location-section p {
+  color: #000;
+}
+
+/* =============================
+   DIRECTIONS LINK
+============================= */
+.direction-link {
+  color: #4a001f;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.direction-link .arrow {
+  font-size: 20px;
+}
+
+.direction-link:hover {
+  color: #ff4d4d;
+  transform: translateX(-5px);
+}
+.section-title {
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #ffc107; /* Bootstrap yellow */
+  position: relative;
+  display: inline-block;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: #ffc107;
+  margin: 6px auto 0;
+}
+.location-section {
+  background: #fff9db; /* 👈 soft yellow */
+}
+
+/* hide mobile images on desktop */
+.mobile-img {
+  display: none;
+}
+
+/* show only on mobile */
+@media (max-width: 768px) {
+  .mobile-img {
+    display: block;
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    margin-top: 15px;
+    border-radius: 10px;
+  }
+
+  /* hide side images in mobile */
+  .sv-img {
+    display: none;
+  }
+}
+
+.custom-title {
+  color: #ffffff;
+}
+/* =============================
+   SECTION
+============================= */
+.mission-modern {
+  background: #fff;
+  color: #000;
+}
+
+/* HEADER */
+.sub {
+  color: #b91c2d;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.main-title {
+  font-size: 36px;
+  margin-top: 10px;
+}
+
+.sub-text {
+  max-width: 600px;
+  color: #544e4e;
+}
+
+/* =============================
+   CARD (GLASS EFFECT 🔥)
+============================= */
+.mission-card-modern {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 25px;
+  text-align: left;
+
+  height: 100%;
+  transition: 0.4s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* IMAGE */
+.mission-card-modern img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+/* TEXT */
+.mission-card-modern h5 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.mission-card-modern p {
+  font-size: 14px;
+  color: #544e4e;
+}
+
+/* =============================
+   HOVER EFFECT 🔥
+============================= */
+.mission-card-modern:hover {
+  transform: translateY(-10px);
+  border-color: #b91c2d;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mission-card-modern:hover h5 {
+  color: #b91c2d;
+}
+
+/* =============================
+   SECTION
+============================= */
+.story-vision-modern {
+  background: #111;
+  color: #fff;
+}
+
+/* =============================
+   IMAGE
+============================= */
+.sv-img-box {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.sv-img-box img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  transition: 0.4s ease;
+}
+
+/* HOVER */
+.sv-img-box:hover img {
+  transform: scale(1.05);
+}
+
+/* =============================
+   TEXT
+============================= */
+.sv-text {
+  padding: 20px;
+}
+
+.sub {
+  color: #b91c2d;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.sv-text h2 {
+  font-size: 34px;
+  margin: 10px 0;
+}
+
+.sv-text p {
+  color: #bbb;
+  line-height: 1.7;
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .sv-img-box img {
+    height: 250px;
+  }
+}
+/* =============================
+   SECTION
+============================= */
+.about-cooking-modern {
+  background: #fff9db;
+}
+
+/* =============================
+   TEXT
+============================= */
+.subtitle {
+  letter-spacing: 3px;
+  font-size: 18px;
+  color: #b91c2d;
+}
+
+.main-title {
+  font-size: 38px;
+  font-weight: 700;
+  margin: 10px 0;
+}
+
+.desc {
+  color: #444;
+  line-height: 1.7;
+}
+
+/* =============================
+   CARD (MODERN 🔥)
+============================= */
+.feature-card-modern {
+  background: #b91c2d;
+  padding: 25px;
+  border-radius: 16px;
+
+  height: 100%;
+  transition: 0.4s ease;
+
+  border: 1px solid #eee;
+}
+
+/* IMAGE */
+.feature-card-modern img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+/* TEXT */
+.feature-card-modern h5 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.feature-card-modern p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* =============================
+   HOVER 🔥
+============================= */
+.feature-card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+/* =============================
+   RESPONSIVE
+============================= */
+@media (max-width: 768px) {
+  .main-title {
+    font-size: 28px;
+  }
+}
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 55%;
+  transform: translate(-50%, -50%);
+  max-width: 650px;
+  text-align: left; /* 🔥 more premium */
+  z-index: 2;
+}
+
+/* SUBTITLE */
+.hero-subtitle {
+  color: #b91c2d;
+  letter-spacing: 2px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+/* TITLE */
+.hero-title {
+  font-size: 48px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6); /* 🔥 glow */
+}
+
+/* DESCRIPTION */
+.hero-desc {
+  font-size: 16px;
+  color: #e0e0e0;
+  line-height: 1.6;
+
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+/* ==========================
+MISSION LUXURY UI
+========================== */
+
+.mission-luxury-section {
+  padding: 100px 0;
+  background: linear-gradient(135deg, #faf7f3, #ffffff);
+
+  overflow: hidden;
+}
+
+.mission-luxury-subtitle {
+  color: #b91c2d;
+
+  font-size: 14px;
+
+  letter-spacing: 4px;
+
+  text-transform: uppercase;
+}
+
+.mission-luxury-title {
+  font-size: 52px;
+
+  font-weight: 700;
+
+  margin: 15px 0;
+}
+
+.mission-luxury-desc {
+  max-width: 800px;
+
+  color: #666;
+
+  font-size: 17px;
+
+  line-height: 1.8;
+}
+
+/* CARD */
+
+.mission-luxury-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 35px;
+
+  background: #fff;
+
+  border-radius: 30px;
+
+  height: 100%;
+
+  position: relative;
+
+  overflow: hidden;
+
+  transition: 0.5s;
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+/* zig zag effect */
+
+.card-left {
+  margin-right: 40px;
+}
+
+.card-right {
+  margin-left: 40px;
+}
+
+/* ICON */
+
+.mission-icon-box {
+  width: 90px;
+  height: 90px;
+
+  min-width: 90px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border-radius: 50%;
+
+  background: #faf3ea;
+
+  transition: 0.5s;
+}
+
+.mission-icon-box img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+/* CONTENT */
+
+.mission-content-box h4 {
+  font-size: 30px;
+  font-weight: 700;
+
+  margin-bottom: 10px;
+}
+
+.mission-content-box p {
+  color: #666;
+  line-height: 1.8;
+}
+
+/* HOVER */
+
+.mission-luxury-card:hover {
+  transform: translateY(-12px);
+
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+}
+
+.mission-luxury-card:hover .mission-icon-box {
+  transform: rotate(15deg) scale(1.1);
+
+  background: #b91c2d;
+}
+
+.mission-luxury-card:hover img {
+  filter: brightness(0) invert(1);
+}
+
+/* MOBILE */
+
+@media (max-width: 991px) {
+  .card-left,
+  .card-right {
+    margin: 0;
+  }
+
+  .mission-luxury-title {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .mission-luxury-card {
+    flex-direction: column;
+    text-align: center;
+
+    padding: 30px 20px;
+  }
+
+  .mission-content-box h4 {
+    font-size: 24px;
+  }
+}
+/* ==========================
+COOKING SHOWCASE
+========================== */
+
+.cooking-showcase-wrap {
+  padding: 100px 0;
+
+  background: #0f0f0f;
+}
+
+.cooking-showcase-box {
+  background: #b91c2d;
+
+  padding: 50px;
+
+  border-radius: 0;
+
+  position: relative;
+
+  overflow: hidden;
+}
+
+/* IMAGE */
+
+.cooking-main-image {
+  overflow: hidden;
+
+  border-radius: 15px;
+}
+
+.cooking-main-image img {
+  width: 100%;
+
+  height: 500px;
+
+  object-fit: cotain;
+
+  transition: 0.8s;
+}
+
+.cooking-main-image:hover img {
+  transform: scale(1.08);
+}
+
+/* CONTENT */
+
+.cooking-content-area {
+  padding-left: 20px;
+}
+
+.cook-mini-title {
+  color: #e8c26c;
+
+  font-size: 14px;
+
+  letter-spacing: 2px;
+
+  text-transform: uppercase;
+
+  display: block;
+
+  margin-bottom: 15px;
+}
+
+.cook-main-heading {
+  font-size: 54px;
+
+  font-weight: 400;
+
+  line-height: 1.1;
+
+  color: white;
+
+  margin-bottom: 25px;
+}
+
+.cook-description {
+  font-size: 16px;
+
+  line-height: 1.9;
+
+  color: #eee;
+
+  margin-bottom: 30px;
+}
+
+/* FEATURE */
+
+.cook-feature-item {
+  margin-bottom: 25px;
+}
+
+.cook-feature-item img {
+  width: 35px;
+  height: 35px;
+
+  object-fit: contain;
+
+  margin-bottom: 15px;
+
+  filter: brightness(0) invert(1);
+}
+
+.cook-feature-item h6 {
+  font-size: 22px;
+
+  color: white;
+
+  margin-bottom: 10px;
+}
+
+.cook-feature-item p {
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  color: #ddd;
+}
+
+/* BUTTON */
+
+.cook-btn {
+  border: none;
+
+  padding: 14px 30px;
+
+  background: #e8c26c;
+
+  color: black;
+
+  border-radius: 6px;
+
+  margin-top: 20px;
+
+  transition: 0.5s;
+
+  font-weight: 600;
+}
+
+.cook-btn:hover {
+  transform: translateY(-5px);
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .cooking-showcase-box {
+    padding: 25px;
+  }
+
+  .cook-main-heading {
+    font-size: 34px;
+  }
+
+  .cooking-main-image img {
+    height: 280px;
+  }
+
+  .cooking-content-area {
+    padding-left: 0;
+  }
+}
+.space-section {
+    background: #f8f5ef;
+    padding: 90px 0;
+    overflow: hidden;
+}
+
+/* Left */
+
+.section-label {
+    color: #a07b43;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.space-title {
+    font-family: "Playfair Display", serif;
+    font-size: 58px;
+    line-height: 1.12;
+    color: #222;
+    margin: 15px 0 25px;
+    font-weight: 500;
+}
+
+.title-line {
+    width: 85px;
+    height: 4px;
+    background: #c79b45;
+    border-radius: 10px;
+    margin-bottom: 30px;
+}
+
+.space-content {
+    background: #fff;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+    max-width: 520px;
+}
+
+.space-description {
+    margin: 0;
+    color: #555;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* Right */
+
+.space-image {
+    max-width: 560px;
+    margin-left: auto;
+    overflow: hidden;
+    border-radius: 22px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .12);
+}
+
+.space-image img {
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s ease;
+}
+
+.space-image:hover img {
+    transform: scale(1.05);
+}
+
+/* Bottom */
+
+.space-bottom-title {
+    display: flex;
+    align-items: center;
+    font-size: 34px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #222;
+}
+
+.space-bottom-title span {
+    width: 6px;
+    height: 34px;
+    background: #c79b45;
+    margin-right: 14px;
+}
+
+.space-bottom-text {
+    font-size: 18px;
+    line-height: 1.9;
+    color: #555;
+    margin-bottom: 12px;
+}
+
+/* Large Laptop */
+
+@media (max-width:1200px) {
+
+    .space-title {
+        font-size: 50px;
+    }
+
+    .space-image {
+        max-width: 500px;
+    }
+
+    .space-image img {
+        height: 420px;
+    }
+
+}
+
+/* Tablet */
+
+@media (max-width:991px) {
+
+    .space-section {
+        padding: 70px 0;
+    }
+
+    .space-title {
+        font-size: 42px;
+    }
+
+    .space-content {
+        max-width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .space-image {
+        max-width: 100%;
+        margin: auto;
+    }
+
+    .space-image img {
+        height: 360px;
+    }
+
+    .space-bottom-title {
+        font-size: 30px;
+    }
+
+}
+
+/* Mobile */
+
+@media (max-width:767px) {
+
+    .space-section {
+        padding: 55px 0;
+    }
+
+    .section-label {
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .space-title {
+        font-size: 34px;
+        line-height: 1.2;
+    }
+
+    .title-line {
+        width: 70px;
+    }
+
+    .space-content {
+        padding: 22px;
+    }
+
+    .space-description {
+        font-size: 16px;
+    }
+
+    .space-image img {
+        height: 300px;
+    }
+
+    .space-bottom-title {
+        font-size: 26px;
+    }
+
+    .space-bottom-text {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+
+}
+
+/* Small Mobile */
+
+@media (max-width:480px) {
+
+    .space-title {
+        font-size: 28px;
+    }
+
+    .space-image img {
+        height: 240px;
+    }
+
+    .space-content {
+        padding: 18px;
+    }
+
+    .space-description {
+        font-size: 15px;
+    }
+
+}
+
+
+.contribution-section{
+    background:#556b3f;
+    padding:90px 0;
+}
+
+.contribution-section .section-label{
+    color:#d9c48a;
+    letter-spacing:3px;
+    font-size:13px;
+    text-transform:uppercase;
+    font-weight:600;
+}
+
+.contribution-section .section-title{
+    color:#fff;
+    font-family:"Playfair Display",serif;
+    font-size:54px;
+    line-height:1.15;
+    margin:18px 0;
+}
+
+.contribution-section .section-description{
+    color:#ecf0e6;
+    max-width:800px;
+    margin:auto;
+    line-height:1.9;
+    font-size:18px;
+}
+
+.contribution-card{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:20px;
+    padding:35px;
+    height:100%;
+    transition:.35s;
+}
+
+.contribution-card:hover{
+    background:#61794a;
+    transform:translateY(-6px);
+}
+
+.icon-box{
+    width:70px;
+    height:70px;
+    background:#d7b85d;
+    color:#2f3d21;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin-bottom:25px;
+}
+
+.contribution-card h4{
+    color:#fff;
+    margin-bottom:18px;
+    font-size:28px;
+}
+
+.contribution-card p{
+    color:#e6eadf;
+    line-height:1.9;
+    margin-bottom:20px;
+}
+
+.badge-text{
+    display:inline-block;
+    background:#d7b85d;
+    color:#2f3d21;
+    padding:8px 14px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+}
+
+@media(max-width:991px){
+
+.contribution-section .section-title{
+    font-size:42px;
+}
+
+.contribution-card{
+    padding:30px;
+}
+
+}
+
+@media(max-width:767px){
+
+.contribution-section{
+    padding:60px 0;
+}
+
+.contribution-section .section-title{
+    font-size:32px;
+}
+
+.contribution-section .section-description{
+    font-size:16px;
+}
+
+.contribution-card{
+    padding:25px;
+}
+
+.icon-box{
+    width:60px;
+    height:60px;
+    font-size:24px;
+}
+
+.contribution-card h4{
+    font-size:22px;
+}
+
+}
