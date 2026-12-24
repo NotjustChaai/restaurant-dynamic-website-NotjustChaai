@@ -1,0 +1,138 @@
+<div class="features-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h2 class="section-title">Features Management</h2>
+        <button class="btn-add" (click)="openAddModal()">
+            <i class="fas fa-plus"></i> Add Feature
+        </button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-container" *ngIf="isLoading">
+        <div class="spinner"></div>
+        <p>Loading features...</p>
+    </div>
+
+    <!-- Features Table -->
+    <div class="table-section" *ngIf="!isLoading">
+        <div class="table-wrapper">
+            <table class="features-table">
+                <thead>
+                    <tr>
+                        <th class="col-sr">Sr No.</th>
+                        <th class="col-image">Image</th>
+                        <th class="col-title">Title</th>
+                        <th class="col-desc">Description</th>
+                        <th class="col-order">Order</th>
+                        <th class="col-status">Status</th>
+                        <th class="col-action">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngIf="features.length === 0">
+                        <td colspan="7" class="no-data">No features found</td>
+                    </tr>
+                    <tr *ngFor="let item of features; let i = index">
+                        <td class="text-center">{{ i + 1 }}</td>
+                        <td>
+                            <div class="table-image">
+                                <img [src]="item.image_url" [alt]="item.title" *ngIf="item.image_url"
+                                    onerror="this.src='https://via.placeholder.com/60x60?text=No+Image'">
+                                <div class="no-image-sm" *ngIf="!item.image_url">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="title-cell">{{ item.title }}</td>
+                        <td class="desc-cell">{{ item.description }}</td>
+                        <td class="text-center">{{ item.display_order }}</td>
+                        <td class="text-center">
+                            <span class="status-badge" [class.active]="item.is_active === 1"
+                                [class.inactive]="item.is_active === 0">
+                                {{ item.is_active === 1 ? 'Active' : 'Inactive' }}
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <button class="btn-edit" (click)="openEditModal(item)" title="Edit">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+    <div class="modal-container" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+            <h3>{{ isEditMode ? 'Edit Feature' : 'Add New Feature' }}</h3>
+            <button class="modal-close" (click)="closeModal()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="modal-body">
+            <form (ngSubmit)="onSubmit()">
+                <!-- Image Upload -->
+                <div class="form-group">
+                    <label class="form-label">Image</label>
+                    <div class="image-upload-area">
+                        <div class="image-preview" *ngIf="formData.imagePreview">
+                            <img [src]="formData.imagePreview" alt="Preview">
+                            <button type="button" class="remove-image" (click)="removeImage()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <label class="upload-label" *ngIf="!formData.imagePreview">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span>Click to upload image</span>
+                            <input type="file" accept="image/*" (change)="onImageSelected($event)">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Title -->
+                <div class="form-group">
+                    <label class="form-label">Title *</label>
+                    <input type="text" class="form-control" [(ngModel)]="formData.title" name="title"
+                        placeholder="Enter feature title">
+                </div>
+
+                <!-- Description -->
+                <div class="form-group">
+                    <label class="form-label">Description *</label>
+                    <textarea class="form-control textarea" [(ngModel)]="formData.description" name="description"
+                        placeholder="Enter description" rows="3"></textarea>
+                </div>
+
+                <!-- Display Order & Status -->
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label class="form-label">Display Order</label>
+                        <input type="number" class="form-control" [(ngModel)]="formData.displayOrder"
+                            name="displayOrder" min="1">
+                    </div>
+                    <div class="form-group half">
+                        <label class="form-label">Status</label>
+                        <select class="form-control" [(ngModel)]="formData.isActive" name="isActive">
+                            <option [value]="1">Active</option>
+                            <option [value]="0">Inactive</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+                    <button type="submit" class="btn-submit" [disabled]="isSaving">
+                        <span *ngIf="!isSaving">{{ isEditMode ? 'Update' : 'Create' }}</span>
+                        <span *ngIf="isSaving"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

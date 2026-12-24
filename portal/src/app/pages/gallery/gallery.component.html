@@ -1,0 +1,138 @@
+<div class="gallery-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2 class="section-title">Gallery</h2>
+    <button class="btn-add" (click)="openAddModal()">
+      <i class="fas fa-plus"></i> Add Gallery
+    </button>
+  </div>
+
+  <!-- Search Row -->
+  <div class="filters-row">
+    <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Search by title..." [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()">
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading gallery...</p>
+  </div>
+
+  <!-- Gallery Grid -->
+  <div class="gallery-grid" *ngIf="!isLoading && galleryItems.length > 0">
+    <div class="gallery-card" *ngFor="let item of galleryItems">
+      <div class="gallery-image">
+        <img [attr.src]="item.image_url" [attr.alt]="item.title" onerror="this.src='assets/images/placeholder.png'">
+        <span class="status-badge" [class.active]="item.is_active === 1" [class.inactive]="item.is_active === 0">
+          {{ item.is_active === 1 ? 'Active' : 'Inactive' }}
+        </span>
+      </div>
+      <div class="gallery-info">
+        <h3 class="gallery-title">{{ item.title }}</h3>
+        <div class="gallery-meta">
+          <span class="order-badge">Order: {{ item.display_order }}</span>
+          <span class="date">{{ item.created_at }}</span>
+        </div>
+        <div class="gallery-actions">
+          <button type="button" class="btn-edit" (click)="openEditModal(item)">
+            <i class="fas fa-pencil-alt"></i> Update
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && galleryItems.length === 0">
+    <i class="fas fa-images"></i>
+    <p>No gallery items found</p>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="!isLoading && totalPages > 1">
+    <div class="pagination-info">
+      Page {{ currentPage }} of {{ totalPages }} ({{ totalItems }} items)
+    </div>
+    <nav class="pagination-nav">
+      <button class="page-btn" (click)="previousPage()" [disabled]="currentPage === 1">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <span class="page-current">{{ currentPage }}</span>
+      <button class="page-btn" (click)="nextPage()" [disabled]="currentPage === totalPages">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ isEditMode ? 'Edit Gallery' : 'Add New Gallery' }}</h3>
+      <button class="modal-close" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form (ngSubmit)="onSubmit()">
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-area">
+            <div class="image-preview" *ngIf="formData.imagePreview">
+              <img [src]="formData.imagePreview" alt="Preview">
+              <button type="button" class="remove-image"
+                (click)="formData.imagePreview = ''; formData.imageFile = null">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.imagePreview">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Click to upload image (1920x1080)</span>
+              <input type="file" accept="image/*" (change)="onImageSelected($event)">
+            </label>
+          </div>
+        </div>
+
+        <!-- Gallery Title -->
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.title" name="title"
+            placeholder="Enter gallery title">
+        </div>
+
+        <div class="form-row">
+          <!-- Display Order -->
+          <div class="form-group half">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-control" [(ngModel)]="formData.displayOrder" name="displayOrder" min="1">
+          </div>
+
+          <!-- Status -->
+          <div class="form-group half">
+            <label class="form-label">Status</label>
+            <select class="form-control" [(ngModel)]="formData.isActive" name="isActive">
+              <option [value]="1">Active</option>
+              <option [value]="0">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn-submit" [disabled]="isSaving">
+            <span *ngIf="!isSaving">{{ isEditMode ? 'Update' : 'Create' }}</span>
+            <span *ngIf="isSaving"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

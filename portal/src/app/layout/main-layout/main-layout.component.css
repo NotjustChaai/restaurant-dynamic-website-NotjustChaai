@@ -1,0 +1,39 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 250px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+  background: #f8f9fa;
+}
+
+.sidebar-collapsed .main-content {
+  margin-left: 70px;
+}
+
+.page-content {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+  .main-content {
+    margin-left: 0;
+  }
+
+  .sidebar-collapsed .main-content {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: 15px;
+  }
+}

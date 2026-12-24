@@ -1,0 +1,312 @@
+<!-- Page Header -->
+<div class="page-header">
+  <h1 class="page-title">Settings</h1>
+</div>
+
+<!-- Loading State -->
+<div class="loading-container" *ngIf="isLoading">
+  <div class="spinner"></div>
+</div>
+
+<div class="settings-container" *ngIf="!isLoading">
+  <!-- Restaurant Logo Section -->
+  <div class="section">
+    <h3 class="section-title">Restaurant Logo</h3>
+    <div class="form-group">
+      <div class="logo-upload-area">
+        <div class="logo-preview" *ngIf="restaurantLogoPreview">
+          <img [src]="restaurantLogoPreview" alt="Restaurant Logo">
+          <button type="button" class="remove-logo" (click)="removeLogo()">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <label class="upload-label" *ngIf="!restaurantLogoPreview">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <span>Click to upload logo</span>
+          <input type="file" accept="image/*" (change)="onLogoSelected($event)">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- App & Social Links Section -->
+  <div class="section">
+    <h3 class="section-title">App & Social Links</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">App URL</label>
+        <input type="text" class="form-control" [(ngModel)]="appUrl" name="appUrl"
+          placeholder="https://app.example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Website URL</label>
+        <input type="text" class="form-control" [(ngModel)]="websiteUrl" name="websiteUrl"
+          placeholder="https://www.example.com">
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="social-section">
+      <h4 class="section-subtitle">Social Links</h4>
+
+      <div class="social-row">
+        <div class="social-icon facebook">
+          <i class="fab fa-facebook-f"></i>
+        </div>
+        <span class="social-label">Facebook</span>
+        <input type="text" class="form-control social-input" [(ngModel)]="socialLinks.facebook" name="facebook"
+          placeholder="https://facebook.com/...">
+      </div>
+
+      <div class="social-row">
+        <div class="social-icon instagram">
+          <i class="fab fa-instagram"></i>
+        </div>
+        <span class="social-label">Instagram</span>
+        <input type="text" class="form-control social-input" [(ngModel)]="socialLinks.instagram" name="instagram"
+          placeholder="https://instagram.com/...">
+      </div>
+
+      <div class="social-row">
+        <div class="social-icon linkedin">
+          <i class="fab fa-linkedin-in"></i>
+        </div>
+        <span class="social-label">LinkedIn</span>
+        <input type="text" class="form-control social-input" [(ngModel)]="socialLinks.linkedin" name="linkedin"
+          placeholder="https://linkedin.com/...">
+      </div>
+
+      <div class="social-row">
+        <div class="social-icon youtube">
+          <i class="fab fa-youtube"></i>
+        </div>
+        <span class="social-label">YouTube</span>
+        <input type="text" class="form-control social-input" [(ngModel)]="socialLinks.youtube" name="youtube"
+          placeholder="https://youtube.com/...">
+      </div>
+
+      <div class="social-row">
+        <div class="social-icon twitter">
+          <i class="fab fa-x-twitter"></i>
+        </div>
+        <span class="social-label">X (Twitter)</span>
+        <input type="text" class="form-control social-input" [(ngModel)]="socialLinks.twitter" name="twitter"
+          placeholder="https://x.com/...">
+      </div>
+    </div>
+  </div>
+
+  <!-- Opening Hours Section -->
+  <div class="section">
+    <h3 class="section-title">Opening Hours</h3>
+
+    <div class="timings-table">
+      <div class="timings-header">
+        <div class="timing-col day-col">Day</div>
+        <div class="timing-col status-col">Status</div>
+        <div class="timing-col time-col">Slot 1 Open <span class="required">*</span></div>
+        <div class="timing-col time-col">Slot 1 Close <span class="required">*</span></div>
+        <div class="slot-divider"></div>
+        <div class="timing-col time-col">Slot 2 Open</div>
+        <div class="timing-col time-col">Slot 2 Close</div>
+      </div>
+
+      <div class="timings-row" *ngFor="let timing of timings; let i = index">
+        <div class="timing-col day-col">
+          <span class="day-name">{{ capitalizeDay(timing.day) }}</span>
+        </div>
+        <div class="timing-col status-col">
+          <label class="toggle-switch">
+            <input type="checkbox" [(ngModel)]="timing.isOpen" [name]="'isOpen_' + i">
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="status-text" [class.open]="timing.isOpen" [class.closed]="!timing.isOpen">
+            {{ timing.isOpen ? 'Open' : 'Closed' }}
+          </span>
+        </div>
+        <div class="timing-col time-col">
+          <div class="time-picker-group">
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'morningOpen', 'hour')"
+              (ngModelChange)="onTimePartChange(timing, 'morningOpen', 'hour', $event)" [name]="'morningOpenH_' + i">
+              <option value="">HH</option>
+              <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+            </select>
+            <span class="time-sep">:</span>
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'morningOpen', 'minute')"
+              (ngModelChange)="onTimePartChange(timing, 'morningOpen', 'minute', $event)" [name]="'morningOpenM_' + i">
+              <option value="">MM</option>
+              <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+            </select>
+            <select class="time-select period-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'morningOpen', 'period')"
+              (ngModelChange)="onTimePartChange(timing, 'morningOpen', 'period', $event)" [name]="'morningOpenP_' + i">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="timing-col time-col">
+          <div class="time-picker-group">
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'morningClose', 'hour')"
+              (ngModelChange)="onTimePartChange(timing, 'morningClose', 'hour', $event)" [name]="'morningCloseH_' + i">
+              <option value="">HH</option>
+              <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+            </select>
+            <span class="time-sep">:</span>
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'morningClose', 'minute')"
+              (ngModelChange)="onTimePartChange(timing, 'morningClose', 'minute', $event)"
+              [name]="'morningCloseM_' + i">
+              <option value="">MM</option>
+              <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+            </select>
+            <select class="time-select period-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'morningClose', 'period')"
+              (ngModelChange)="onTimePartChange(timing, 'morningClose', 'period', $event)"
+              [name]="'morningCloseP_' + i">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="slot-divider"></div>
+        <div class="timing-col time-col">
+          <div class="time-picker-group">
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'eveningOpen', 'hour')"
+              (ngModelChange)="onTimePartChange(timing, 'eveningOpen', 'hour', $event)" [name]="'eveningOpenH_' + i">
+              <option value="">HH</option>
+              <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+            </select>
+            <span class="time-sep">:</span>
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'eveningOpen', 'minute')"
+              (ngModelChange)="onTimePartChange(timing, 'eveningOpen', 'minute', $event)" [name]="'eveningOpenM_' + i">
+              <option value="">MM</option>
+              <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+            </select>
+            <select class="time-select period-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'eveningOpen', 'period')"
+              (ngModelChange)="onTimePartChange(timing, 'eveningOpen', 'period', $event)" [name]="'eveningOpenP_' + i">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+        </div>
+        <div class="timing-col time-col">
+          <div class="time-picker-group">
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'eveningClose', 'hour')"
+              (ngModelChange)="onTimePartChange(timing, 'eveningClose', 'hour', $event)" [name]="'eveningCloseH_' + i">
+              <option value="">HH</option>
+              <option *ngFor="let h of hours" [value]="h">{{ h }}</option>
+            </select>
+            <span class="time-sep">:</span>
+            <select class="time-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'eveningClose', 'minute')"
+              (ngModelChange)="onTimePartChange(timing, 'eveningClose', 'minute', $event)"
+              [name]="'eveningCloseM_' + i">
+              <option value="">MM</option>
+              <option *ngFor="let m of minutes" [value]="m">{{ m }}</option>
+            </select>
+            <select class="time-select period-select" [disabled]="!timing.isOpen"
+              [ngModel]="getTimePart(timing, 'eveningClose', 'period')"
+              (ngModelChange)="onTimePartChange(timing, 'eveningClose', 'period', $event)"
+              [name]="'eveningCloseP_' + i">
+              <option value="AM">AM</option>
+              <option value="PM">PM</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Location and Address Section -->
+  <div class="section">
+    <h3 class="section-title">Location & Address</h3>
+
+    <div class="form-group">
+      <label class="form-label">Google Map URL</label>
+      <input type="text" class="form-control" [(ngModel)]="googleMapUrl" name="googleMapUrl"
+        placeholder="https://maps.google.com/...">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Latitude</label>
+        <input type="text" class="form-control" [(ngModel)]="latitude" name="latitude" placeholder="e.g., 19.0760">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Longitude</label>
+        <input type="text" class="form-control" [(ngModel)]="longitude" name="longitude" placeholder="e.g., 72.8777">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">House/Flat/Floor No.</label>
+        <input type="text" class="form-control" [(ngModel)]="address.houseNo" name="houseNo"
+          placeholder="Enter house/flat number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Apartment/Area</label>
+        <input type="text" class="form-control" [(ngModel)]="address.area" name="area"
+          placeholder="Enter apartment/area">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">City</label>
+        <input type="text" class="form-control" [(ngModel)]="address.city" name="city" placeholder="Enter city">
+      </div>
+      <div class="form-group">
+        <label class="form-label">State</label>
+        <input type="text" class="form-control" [(ngModel)]="state" name="state" placeholder="Enter state">
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Pincode</label>
+        <input type="text" class="form-control" [(ngModel)]="address.pincode" name="pincode"
+          placeholder="Enter pincode">
+      </div>
+      <div class="form-group">
+        <!-- Empty for alignment -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Information Section -->
+  <div class="section">
+    <h3 class="section-title">Contact Information</h3>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="text" class="form-control" [(ngModel)]="contact.phone" name="phone"
+          placeholder="Enter phone number">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" [(ngModel)]="contact.email" name="email"
+          placeholder="Enter email address">
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Button -->
+  <div class="form-actions">
+    <button type="button" class="btn-save" (click)="onSave()" [disabled]="isSaving">
+      <span class="spinner-sm" *ngIf="isSaving"></span>
+      <span *ngIf="!isSaving">Save Settings</span>
+      <span *ngIf="isSaving">Saving...</span>
+    </button>
+  </div>
+</div>

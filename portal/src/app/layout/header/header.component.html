@@ -1,0 +1,80 @@
+<header class="header">
+  <div class="header-left">
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle d-lg-none" (click)="onToggleMobileSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Desktop Sidebar Toggle -->
+    <button class="menu-toggle d-none d-lg-flex" (click)="onToggleSidebar()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Page Title -->
+    <h1 class="page-title">{{ pageTitle }}</h1>
+  </div>
+
+  <div class="header-center">
+    <!-- Search Bar -->
+    <!-- <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input
+        type="text"
+        class="search-input"
+        placeholder="Search here..."
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()">
+    </div> -->
+  </div>
+
+  <div class="header-right">
+    <!-- Notifications -->
+    <!-- <div class="notification-wrapper">
+      <button class="notification-btn">
+        <i class="fas fa-bell"></i>
+        <span class="notification-badge" *ngIf="notificationCount > 0">
+          {{ notificationCount }}
+        </span>
+      </button>
+    </div> -->
+
+    <!-- User Profile -->
+    <div class="user-profile-wrapper">
+      <div class="user-profile" (click)="toggleUserDropdown()">
+        <div class="user-avatar">
+          <img [src]="user.avatar" [alt]="user.name"
+            onerror="this.src='https://webapi.waayu.app/images/about/6686/not_just_chai.png'">
+        </div>
+        <div class="user-info d-none d-md-block">
+          <span class="user-name">{{ user.name }}</span> &nbsp;
+          <span class="user-role">{{ user.role }}</span>
+        </div>
+        <button class="dropdown-btn d-none d-md-flex">
+          <i class="fas fa-chevron-down" [class.rotated]="showUserDropdown"></i>
+        </button>
+      </div>
+
+      <!-- Dropdown Menu -->
+      <div class="user-dropdown" *ngIf="showUserDropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-avatar">
+            <img [src]="user.avatar" [alt]="user.name"
+              onerror="this.src='https://ui-avatars.com/api/?name=User&background=8B1538&color=fff'">
+          </div>
+          <div class="dropdown-user-info">
+            <span class="dropdown-user-name">{{ user.name }}</span>
+            <span class="dropdown-user-role">{{ user.role }}</span>
+          </div>
+        </div>
+        <div class="dropdown-divider"></div>
+        <button class="dropdown-item" (click)="onLogout()">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+
+      <!-- Backdrop to close dropdown -->
+      <div class="dropdown-backdrop" *ngIf="showUserDropdown" (click)="closeDropdown()"></div>
+    </div>
+  </div>
+</header>

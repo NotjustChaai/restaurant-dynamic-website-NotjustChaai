@@ -1,0 +1,210 @@
+<div class="testimonials-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2 class="section-title">Testimonials</h2>
+    <button class="btn-add" (click)="openAddModal()">
+      <i class="fas fa-plus"></i> Add Testimonial
+    </button>
+  </div>
+
+  <!-- Filters Row -->
+  <div class="filters-row">
+    <div class="search-box">
+      <i class="fas fa-search search-icon"></i>
+      <input type="text" class="search-input" placeholder="Search by name..." [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()">
+      <button class="clear-btn" *ngIf="searchQuery" (click)="clearSearch()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="isLoading">
+    <div class="spinner"></div>
+    <p>Loading testimonials...</p>
+  </div>
+
+  <!-- Testimonials Grid -->
+  <div class="testimonials-grid" *ngIf="!isLoading && testimonials.length > 0">
+    <div class="testimonial-card" *ngFor="let item of testimonials; let i = index">
+      <div class="card-header">
+        <div class="user-info">
+          <div class="user-avatar">
+            <img [attr.src]="item.image_url" [alt]="item.name" *ngIf="item.image_url">
+            <i class="fas fa-user" *ngIf="!item.image_url"></i>
+          </div>
+          <div class="user-details">
+            <h4 class="user-name">{{ item.name }}</h4>
+            <p class="user-location"><i class="fas fa-map-marker-alt"></i> {{ item.location }}</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button class="btn-edit" (click)="openEditModal(item)" title="Edit">
+            <i class="fas fa-edit"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="star-rating">
+          <ng-container *ngFor="let star of getStars(item.rating)">
+            <i class="fas fa-star" *ngIf="star === 'full'"></i>
+            <i class="fas fa-star-half-alt" *ngIf="star === 'half'"></i>
+            <i class="far fa-star" *ngIf="star === 'empty'"></i>
+          </ng-container>
+          <span class="rating-value">{{ item.rating }}</span>
+        </div>
+        <p class="description">{{ item.description }}</p>
+      </div>
+
+      <div class="card-footer">
+        <span class="badge" [class.active]="item.is_active === 1" [class.inactive]="item.is_active === 0">
+          {{ item.is_active === 1 ? 'Active' : 'Inactive' }}
+        </span>
+        <span class="order-badge">Order: {{ item.display_order }}</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && testimonials.length === 0">
+    <i class="fas fa-comments"></i>
+    <p>No testimonials found</p>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-container" *ngIf="!isLoading && testimonials.length > 0">
+    <div class="pagination-info">
+      Showing <strong>{{ showingFrom }}</strong> to <strong>{{ showingTo }}</strong> of <strong>{{ totalItems
+        }}</strong>
+    </div>
+
+    <nav class="pagination-nav">
+      <ul class="pagination">
+        <li class="page-item" [class.disabled]="currentPage === 1">
+          <button class="page-link" (click)="previousPage()" [disabled]="currentPage === 1">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+        </li>
+
+        <li class="page-item" *ngIf="visiblePages[0] > 1">
+          <button class="page-link" (click)="goToPage(1)">1</button>
+        </li>
+        <li class="page-item disabled" *ngIf="visiblePages[0] > 2">
+          <span class="page-link">...</span>
+        </li>
+
+        <li class="page-item" *ngFor="let page of visiblePages" [class.active]="page === currentPage">
+          <button class="page-link" (click)="goToPage(page)">{{ page }}</button>
+        </li>
+
+        <li class="page-item disabled" *ngIf="visiblePages[visiblePages.length - 1] < totalPages - 1">
+          <span class="page-link">...</span>
+        </li>
+        <li class="page-item" *ngIf="visiblePages[visiblePages.length - 1] < totalPages">
+          <button class="page-link" (click)="goToPage(totalPages)">{{ totalPages }}</button>
+        </li>
+
+        <li class="page-item" [class.disabled]="currentPage === totalPages">
+          <button class="page-link" (click)="nextPage()" [disabled]="currentPage === totalPages">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>
+
+<!-- Add/Edit Modal -->
+<div class="modal-overlay" *ngIf="showModal" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-header">
+      <h3>{{ isEditMode ? 'Edit Testimonial' : 'Add New Testimonial' }}</h3>
+      <button class="modal-close" (click)="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form (ngSubmit)="onSubmit()">
+        <!-- Image Upload -->
+        <div class="form-group">
+          <label class="form-label">Photo</label>
+          <div class="image-upload-area">
+            <div class="image-preview" *ngIf="formData.imagePreview">
+              <img [src]="formData.imagePreview" alt="Preview">
+              <button type="button" class="remove-image"
+                (click)="formData.imagePreview = ''; formData.imageFile = null">
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.imagePreview">
+              <i class="fas fa-cloud-upload-alt"></i>
+              <span>Click to upload image</span>
+              <input type="file" accept="image/*" (change)="onImageSelected($event)">
+            </label>
+          </div>
+        </div>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label class="form-label">Name *</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.name" name="name" placeholder="Enter name">
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+          <label class="form-label">Location</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.location" name="location"
+            placeholder="Enter location">
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label class="form-label">Description *</label>
+          <textarea class="form-control textarea" [(ngModel)]="formData.description" name="description"
+            placeholder="Enter testimonial description" rows="3"></textarea>
+        </div>
+
+        <!-- Rating -->
+        <div class="form-group">
+          <label class="form-label">Rating</label>
+          <div class="rating-input">
+            <i *ngFor="let star of [1,2,3,4,5]" class="fas fa-star rating-star" [class.active]="star <= formData.rating"
+              (click)="setRating(star)">
+            </i>
+            <span class="rating-text">{{ formData.rating }} / 5</span>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <!-- Display Order -->
+          <div class="form-group half">
+            <label class="form-label">Display Order</label>
+            <input type="number" class="form-control" [(ngModel)]="formData.displayOrder" name="displayOrder" min="1">
+          </div>
+
+          <!-- Status -->
+          <div class="form-group half">
+            <label class="form-label">Status</label>
+            <select class="form-control" [(ngModel)]="formData.isActive" name="isActive">
+              <option [value]="1">Active</option>
+              <option [value]="0">Inactive</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="form-actions">
+          <button type="button" class="btn-cancel" (click)="closeModal()">Cancel</button>
+          <button type="submit" class="btn-submit" [disabled]="isSaving">
+            <span *ngIf="!isSaving">{{ isEditMode ? 'Update' : 'Create' }}</span>
+            <span *ngIf="isSaving"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

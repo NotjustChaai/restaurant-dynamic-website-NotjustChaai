@@ -1,0 +1,330 @@
+<div class="about-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <h2 class="section-title">About Us Management</h2>
+  </div>
+
+  <!-- Restaurant Info Section -->
+  <div class="section">
+    <h3 class="section-heading">Restaurant Information</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Restaurant Name</label>
+        <input type="text" class="form-control" [(ngModel)]="formData.restaurantName" name="restaurantName"
+          placeholder="Enter restaurant name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">About Us Tagline</label>
+        <input type="text" class="form-control" [(ngModel)]="formData.aboutUsTagline" name="aboutUsTagline"
+          placeholder="Enter tagline">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">About Us Image</label>
+      <div class="image-upload-box">
+        <div class="image-preview" *ngIf="formData.aboutUsImagePreview">
+          <img [src]="formData.aboutUsImagePreview" alt="Preview">
+          <button type="button" class="remove-btn" (click)="removeImage('aboutUsImage')"><i
+              class="fas fa-times"></i></button>
+        </div>
+        <label class="upload-label" *ngIf="!formData.aboutUsImagePreview">
+          <i class="fas fa-cloud-upload-alt"></i>
+          <span>Upload Image</span>
+          <input type="file" accept="image/*" (change)="onImageSelected($event, 'aboutUsImage')">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Our Cooking Section -->
+  <div class="section">
+    <h3 class="section-heading">About Our Cooking</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Cooking Title</label>
+        <input type="text" class="form-control" [(ngModel)]="formData.cookingTitle" name="cookingTitle"
+          placeholder="Enter cooking title">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Cooking Image</label>
+        <div class="image-upload-box small">
+          <div class="image-preview" *ngIf="formData.cookingImagePreview">
+            <img [src]="formData.cookingImagePreview" alt="Preview">
+            <button type="button" class="remove-btn" (click)="removeImage('cookingImage')"><i
+                class="fas fa-times"></i></button>
+          </div>
+          <label class="upload-label" *ngIf="!formData.cookingImagePreview">
+            <i class="fas fa-image"></i>
+            <input type="file" accept="image/*" (change)="onImageSelected($event, 'cookingImage')">
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cooking Description</label>
+      <textarea class="form-control" [(ngModel)]="formData.cookingDescription" name="cookingDescription"
+        placeholder="Enter cooking description" rows="3"></textarea>
+    </div>
+
+    <!-- Cooking Feature 1 -->
+    <div class="feature-box">
+      <span class="feature-badge">Cooking Feature 1</span>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.cookingFeature1Title"
+            name="cookingFeature1Title" placeholder="Feature 1 title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-box small">
+            <div class="image-preview" *ngIf="formData.cookingFeature1ImagePreview">
+              <img [src]="formData.cookingFeature1ImagePreview" alt="Preview">
+              <button type="button" class="remove-btn" (click)="removeImage('cookingFeature1Image')"><i
+                  class="fas fa-times"></i></button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.cookingFeature1ImagePreview">
+              <i class="fas fa-image"></i>
+              <input type="file" accept="image/*" (change)="onImageSelected($event, 'cookingFeature1Image')">
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" [(ngModel)]="formData.cookingFeature1Desc" name="cookingFeature1Desc"
+          placeholder="Feature 1 description" rows="2"></textarea>
+      </div>
+    </div>
+
+    <!-- Cooking Feature 2 -->
+    <div class="feature-box">
+      <span class="feature-badge">Cooking Feature 2</span>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.cookingFeature2Title"
+            name="cookingFeature2Title" placeholder="Feature 2 title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-box small">
+            <div class="image-preview" *ngIf="formData.cookingFeature2ImagePreview">
+              <img [src]="formData.cookingFeature2ImagePreview" alt="Preview">
+              <button type="button" class="remove-btn" (click)="removeImage('cookingFeature2Image')"><i
+                  class="fas fa-times"></i></button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.cookingFeature2ImagePreview">
+              <i class="fas fa-image"></i>
+              <input type="file" accept="image/*" (change)="onImageSelected($event, 'cookingFeature2Image')">
+            </label>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" [(ngModel)]="formData.cookingFeature2Desc" name="cookingFeature2Desc"
+          placeholder="Feature 2 description" rows="2"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Story Section -->
+  <div class="section">
+    <h3 class="section-heading">Our Story</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Story Tagline</label>
+        <input type="text" class="form-control" [(ngModel)]="formData.storyTagline" name="storyTagline"
+          placeholder="Enter story tagline">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Story Image</label>
+        <div class="image-upload-box small">
+          <div class="image-preview" *ngIf="formData.storyImagePreview">
+            <img [src]="formData.storyImagePreview" alt="Preview">
+            <button type="button" class="remove-btn" (click)="removeImage('storyImage')"><i
+                class="fas fa-times"></i></button>
+          </div>
+          <label class="upload-label" *ngIf="!formData.storyImagePreview">
+            <i class="fas fa-image"></i>
+            <input type="file" accept="image/*" (change)="onImageSelected($event, 'storyImage')">
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Story Description</label>
+      <textarea class="form-control" [(ngModel)]="formData.storyDesc" name="storyDesc" placeholder="Enter your story"
+        rows="4"></textarea>
+    </div>
+  </div>
+
+  <!-- Our Vision Section -->
+  <div class="section">
+    <h3 class="section-heading">Our Vision</h3>
+    <div class="form-row">
+      <div class="form-group flex-grow">
+        <label class="form-label">Vision Description</label>
+        <textarea class="form-control" [(ngModel)]="formData.visionDesc" name="visionDesc"
+          placeholder="Enter your vision" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Vision Image</label>
+        <div class="image-upload-box small">
+          <div class="image-preview" *ngIf="formData.visionImagePreview">
+            <img [src]="formData.visionImagePreview" alt="Preview">
+            <button type="button" class="remove-btn" (click)="removeImage('visionImage')"><i
+                class="fas fa-times"></i></button>
+          </div>
+          <label class="upload-label" *ngIf="!formData.visionImagePreview">
+            <i class="fas fa-image"></i>
+            <input type="file" accept="image/*" (change)="onImageSelected($event, 'visionImage')">
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Our Mission Section -->
+  <div class="section">
+    <h3 class="section-heading">Our Mission</h3>
+    <div class="form-group">
+      <label class="form-label">Mission Title</label>
+      <input type="text" class="form-control" [(ngModel)]="formData.missionTitle" name="missionTitle"
+        placeholder="Enter mission title">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Mission Description</label>
+      <textarea class="form-control" [(ngModel)]="formData.missionDesc" name="missionDesc"
+        placeholder="Enter mission description" rows="3"></textarea>
+    </div>
+
+    <!-- Mission Features Grid -->
+    <div class="features-grid">
+      <!-- Mission Feature 1 -->
+      <div class="feature-box">
+        <span class="feature-badge">Mission Feature 1</span>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.missionFeature1Title"
+            name="missionFeature1Title" placeholder="Feature title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" [(ngModel)]="formData.missionFeature1Desc" name="missionFeature1Desc"
+            placeholder="Feature description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-box small">
+            <div class="image-preview" *ngIf="formData.missionFeature1ImagePreview">
+              <img [src]="formData.missionFeature1ImagePreview" alt="Preview">
+              <button type="button" class="remove-btn" (click)="removeImage('missionFeature1Image')"><i
+                  class="fas fa-times"></i></button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.missionFeature1ImagePreview">
+              <i class="fas fa-image"></i>
+              <input type="file" accept="image/*" (change)="onImageSelected($event, 'missionFeature1Image')">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Feature 2 -->
+      <div class="feature-box">
+        <span class="feature-badge">Mission Feature 2</span>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.missionFeature2Title"
+            name="missionFeature2Title" placeholder="Feature title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" [(ngModel)]="formData.missionFeature2Desc" name="missionFeature2Desc"
+            placeholder="Feature description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-box small">
+            <div class="image-preview" *ngIf="formData.missionFeature2ImagePreview">
+              <img [src]="formData.missionFeature2ImagePreview" alt="Preview">
+              <button type="button" class="remove-btn" (click)="removeImage('missionFeature2Image')"><i
+                  class="fas fa-times"></i></button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.missionFeature2ImagePreview">
+              <i class="fas fa-image"></i>
+              <input type="file" accept="image/*" (change)="onImageSelected($event, 'missionFeature2Image')">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Feature 3 -->
+      <div class="feature-box">
+        <span class="feature-badge">Mission Feature 3</span>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.missionFeature3Title"
+            name="missionFeature3Title" placeholder="Feature title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" [(ngModel)]="formData.missionFeature3Desc" name="missionFeature3Desc"
+            placeholder="Feature description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-box small">
+            <div class="image-preview" *ngIf="formData.missionFeature3ImagePreview">
+              <img [src]="formData.missionFeature3ImagePreview" alt="Preview">
+              <button type="button" class="remove-btn" (click)="removeImage('missionFeature3Image')"><i
+                  class="fas fa-times"></i></button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.missionFeature3ImagePreview">
+              <i class="fas fa-image"></i>
+              <input type="file" accept="image/*" (change)="onImageSelected($event, 'missionFeature3Image')">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mission Feature 4 -->
+      <div class="feature-box">
+        <span class="feature-badge">Mission Feature 4</span>
+        <div class="form-group">
+          <label class="form-label">Title</label>
+          <input type="text" class="form-control" [(ngModel)]="formData.missionFeature4Title"
+            name="missionFeature4Title" placeholder="Feature title">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea class="form-control" [(ngModel)]="formData.missionFeature4Desc" name="missionFeature4Desc"
+            placeholder="Feature description" rows="2"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Image</label>
+          <div class="image-upload-box small">
+            <div class="image-preview" *ngIf="formData.missionFeature4ImagePreview">
+              <img [src]="formData.missionFeature4ImagePreview" alt="Preview">
+              <button type="button" class="remove-btn" (click)="removeImage('missionFeature4Image')"><i
+                  class="fas fa-times"></i></button>
+            </div>
+            <label class="upload-label" *ngIf="!formData.missionFeature4ImagePreview">
+              <i class="fas fa-image"></i>
+              <input type="file" accept="image/*" (change)="onImageSelected($event, 'missionFeature4Image')">
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="form-actions">
+    <button type="button" class="btn-save" (click)="onSave()" [disabled]="isSaving">
+      <span *ngIf="!isSaving">{{ aboutId ? 'Update' : 'Save' }}</span>
+      <span *ngIf="isSaving"><i class="fas fa-spinner fa-spin"></i> Saving...</span>
+    </button>
+  </div>
+</div>
